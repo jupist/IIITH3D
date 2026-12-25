@@ -64,7 +64,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Hostels and quarters without photos | Outline is real, windows and colours are approximate |
 | Auditorium seating and stage, porch numbers | Partly assumed |
 | Terrain | Real relief from public elevation data (about 30 m detail, smoothed). Overall rises and road slopes are right, small steps and kerbs are not. The drop from the basketball court through the amphitheatre to Bakul Nivas (about 4 m) is laid out by hand from photos, satellite imagery, mapped steps and local knowledge; its exact height is an estimate |
-| Research Street | Paving, tree beds, red kerbs, the auditorium drum with its arcade, D block's steps and stone walls, the silver jubilee sculpture, the red door and the banner slogans follow photographs and the satellite image. Sizes are judged by eye. The lamps' glow after dark is a guess |
+| Research Street | Paving, tree beds, red kerbs, the auditorium drum with its arcade, D block's steps, broad ramp and stone walls, the silver jubilee sculpture, the red door and the banner slogans follow photographs and the satellite image. Sizes are judged by eye. The lamps' glow after dark is a guess |
 | Jagruti | The mascot banyan stands where the positions stored in 14 photographs agree; ring, slabs, board and tree shape follow the photographs |
 | Trees | Placed where the satellite image shows canopy, plus rows along the avenues. Individual positions and species are approximate |
 
