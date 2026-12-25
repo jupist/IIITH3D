@@ -49,7 +49,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Interiors of Himalaya, Vindhya, Nilgiri | CAD floor plans: walls, doors, stairs, columns, room names, and the tables and chairs they draw. The remaining furniture (desks, cupboards, toilets, pantries, racks, sofas) is chosen from each room's label and is not a record of what is really there |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
-| Black gate at Parijaat Nivas | Position is a guess: across the side lane between Kadamba and Parijaat, where it leaves the main road |
+| Black gate at Parijaat Nivas | On the lane beside Kadamba, just before it bends right; the gate's design is approximate |
 | Navjeevan | The banyan and its ring path are in the mapped spot; the tree's shape is modelled without a photo, and the ring is drawn wider than on the map so it clears the trunk |
 | Every other building | Exterior only |
 | Façades with published photographs | Modelled by eye from about 170 photos |

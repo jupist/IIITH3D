@@ -6,4 +6,4 @@ export function run(W) { const wp = W.wp || ((id, u, v) => { const x = W.w.xf[id
   log('bodh court', W.walk([st(h(-73.2, 2), .6), h(-73.2, -3), h(-73.2, -9)])); log('shodh court', W.walk([st(h(-123.5, 3), .6), h(-123.5, 6.3), h(-125.2, 8.2), h(-125.5, 9.6)]));
   { const p = [h(-92.3, 2.6), h(-92.3, 12), h(-92.3, 25), h(-92.3, 40)], b = W.w ? null : null; void b; log('bridge', W.walk([st(p[0], 4.6), ...p.slice(1)])); }
   const v = (a, b) => wp('vindhya', a, b); for (const u of [-3.45, -1.4, .65]) log('C4 ' + u, W.walk([v(u, 50), v(u, 42.5), v(-1.4, 41.5), v(-1.4, 38)]));
-  log('Parijaat gate', W.walk([[-146, 144.5], [-152.2, 151], [-157, 154.5], [-166, 162]])); return out; }
+  log('Parijaat gate', W.walk([[-222, 130.2], [-233.6, 139.8], [-237.6, 143.6], [-228, 156]])); log('Parijaat gate, back', W.walk([[-228, 156], [-237.6, 143.6], [-233.6, 139.8], [-222, 130.2]])); log('old gate lane', W.walk([[-146, 144.5], [-152.2, 151], [-157, 154.5], [-166, 162]])); return out; }
