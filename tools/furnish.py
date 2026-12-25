@@ -39,6 +39,13 @@ def floor(a):
     def rot(u, v, w, d, deg): c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); return [[[u + c * x - s * y, v + s * x + c * y] for x, y in ((-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2))]]
     E = lambda L: fill(L) if L else np.zeros(shape, bool)
     slab = fill(f["slab"]) & fill(f["shape"]); wall = E(f["walls"]) | E([rect(*c[:4]) for c in f["cols"]]) | ~slab; solid = wall | E([rect(s[0], s[1], s[2], s[3]) for s in f["shelves"]])
+    # the outer walls stand .36 m inside the outline; open railings take no room
+    edge = np.zeros(shape, np.uint8); railed = lambda m: any(np.hypot(*(m - (np.array(q[:2]) + np.clip(np.dot(m - q[:2], np.subtract(q[2:], q[:2])) / max(1e-9, np.dot(np.subtract(q[2:], q[:2]), np.subtract(q[2:], q[:2]))), 0, 1) * np.subtract(q[2:], q[:2])))) < .3 for q in f.get("rail", []))
+    for q in f["shape"]:
+        for r in q:
+            for a_, b_ in zip(r, r[1:] + r[:1]):
+                if not railed((np.array(a_) + b_) / 2): cv2.line(edge, px(*a_), px(*b_), 1, int(round(.7 / S)))
+    bare = solid.copy(); wall |= edge.astype(bool) & slab; solid |= wall   # bare: without the outer walls' thickness, which does not stop a walker
     dr = [rect(d[0], d[1], *((d[2] + .3, max(d[3], .2)) if d[4] == "u" else (max(d[3], .2), d[2] + .3))) for d in f["doors"]]; shut = E(dr)
     # keep doorways, stairs and building entrances clear
     keep = E([rect(d[0], d[1], *((d[2] + .15, 2.3) if d[4] == "u" else (2.3, d[2] + .15))) for d in f["doors"]] + [rect((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, abs(q[2] - q[0]) + 2.6, abs(q[3] - q[1]) + 2.6) for q in stairs] + [rect(e[0], e[1], 4.4, 4.4) for e in entries])
@@ -247,22 +254,28 @@ def floor(a):
         if k == "stall": x, y = -math.sin(a_), math.cos(a_); return [rot(u + math.cos(a_) * .75 + x * e * .49, v + math.sin(a_) * .75 + y * e * .49, .04, 1.5, math.degrees(a_) - 90) for e in (-1, 1)]
         if k not in SZ: return []
         w_, d_, c_ = SZ[k]; g = 0 if c_ else d_ / 2; return [rot(u + math.cos(a_) * g, v + math.sin(a_) * g, w_ * sx, d_ * sz, math.degrees(a_) - 90)]
-    disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)); base = slab & ~solid & ~busy; cut = 0
+    disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)); base = slab & ~bare & ~busy; cut = 0
     def reach(block): L2, _ = nd.label(cv2.erode((base & ~block).astype(np.uint8), disc)); return L2
-    before = reach(np.zeros(shape, bool)); main = np.bincount(before.ravel()); main[0] = 0; M = before == main.argmax()
+    before = reach(np.zeros(shape, bool)); main = np.bincount(before.ravel()) * S * S; main[0] = 0; mains = [c for c in range(1, len(main)) if main[c] > 60 or c == main.argmax()]; M = np.isin(before, mains)   # wings that only meet by the stairs each count
+    def joined(L):
+        ok = []
+        for c in mains: q = np.bincount(L[before == c].ravel()); q[0] = 0; ok.append(int(q.argmax()))
+        return np.isin(L, [k for k in ok if k])
     # rooms traced in full keep every set as drawn: there the label moves to open floor instead
     drawn = np.isin(lab[iy, ix], list(full)) if full else np.zeros(shape, bool)
     if full:
-        now0 = lz = reach(E([b for g in groups if g <= -100000 for T in groups[g] for t in T for b in body(t)])); cc = np.bincount(now0[M].ravel()); cc[0] = 0; now0 = now0 == cc.argmax(); room_ = cv2.filter2D(now0.astype(np.float32), -1, np.ones((53, 53), np.float32), borderType=cv2.BORDER_CONSTANT) * S * S
+        now0 = lz = reach(E([b for g in groups if g <= -100000 for T in groups[g] for t in T for b in body(t)])); now0 = joined(lz); room_ = cv2.filter2D(now0.astype(np.float32), -1, np.ones((53, 53), np.float32), borderType=cv2.BORDER_CONSTANT) * S * S
         Lz, nz = nd.label(drawn & M & ~now0 & (lz > 0)); az = np.bincount(Lz.ravel()) * S * S
         for z in range(1, nz + 1):
             if az[z] > 1.5: ys, xs = np.nonzero(Lz == z); print("  cut off by traced furniture", key, round(az[z], 1), "m2 near", round(o[0] + xs.mean() * S, 1), round(o[1] + ys.mean() * S, 1))
         for q in f["rooms"]:
             p = px(q[2], q[3])
             if not drawn[p[1], p[0]] or room_[p[1], p[0]] > 1.9 and now0[p[1], p[0]]: continue
-            ys, xs = np.nonzero(now0 & (lab[iy, ix] == lab[iy[p[1], p[0]], ix[p[1], p[0]]]) & (room_ > 1.9)); z = ((xs - p[0]) ** 2 + (ys - p[1]) ** 2).argmin(); q[2], q[3] = round(o[0] + float(xs[z]) * S, 2), round(o[1] + float(ys[z]) * S, 2)
+            ys, xs = np.nonzero(now0 & (lab[iy, ix] == lab[iy[p[1], p[0]], ix[p[1], p[0]]]) & (room_ > 1.9))
+            if not len(xs): print("  no clear standing place in", key, q[:4]); continue
+            z = ((xs - p[0]) ** 2 + (ys - p[1]) ** 2).argmin(); q[2], q[3] = round(o[0] + float(xs[z]) * S, 2), round(o[1] + float(ys[z]) * S, 2)
     for _ in range(16):
-        allg = [(g, j) for g in groups for j in range(len(groups[g]))]; L2 = reach(E([b for g, j in allg for t in groups[g][j] for b in body(t)])); cnt = np.bincount(L2[M].ravel()); cnt[0] = 0; now = L2 == cnt.argmax(); lost = M & (L2 > 0) & ~now; Lb, nb = nd.label(lost); ar = np.bincount(Lb.ravel()) * S * S; bad = [z for z in range(1, nb + 1) if ar[z] > .25 and not drawn[Lb == z].all()]
+        allg = [(g, j) for g in groups for j in range(len(groups[g]))]; L2 = reach(E([b for g, j in allg for t in groups[g][j] for b in body(t)])); now = joined(L2); lost = M & (L2 > 0) & ~now; Lb, nb = nd.label(lost); ar = np.bincount(Lb.ravel()) * S * S; bad = [z for z in range(1, nb + 1) if ar[z] > .25 and not drawn[Lb == z].all()]
         def roomy(r): # enough floor around the label to stand and turn, as much as the bare room allows
             p = px(r[2], r[3]); w = (slice(max(0, p[1] - 26), p[1] + 27), slice(max(0, p[0] - 26), p[0] + 27)); a0 = M[w].sum() * S * S; return a0 < .15 or now[w].sum() * S * S >= min(1.7, .62 * a0)
         labels = [i for i, r in enumerate(f["rooms"]) if not roomy(r) and not drawn[px(r[2], r[3])[1], px(r[2], r[3])[0]]]
@@ -282,19 +295,20 @@ if __name__ == "__main__":
         for q in b["floors"]:
             for r in q["rooms"]:
                 if re.search(r"data cent|battery|locker|network|hub room|server|power|strong|ups\b|control room|panel", r[0], re.I): r[0], r[4] = "Service room", "utility"
-    h0 = D["himalaya"]["floors"][0] # the drawing's ground floor shows a wall where the half-circle staircase starts
-    if not any(abs(d[0] + 119.5) < .1 and abs(d[1] - 4.25) < .1 for d in h0["doors"]):
-        from shapely.geometry import Polygon, box
-        W = []
-        for q in h0["walls"]:
-            P = Polygon(q[0], q[1:]).buffer(0).difference(box(-120.05, 3.95, -118.95, 4.55)); W += [[[[round(x, 2), round(y, 2)] for x, y in r.coords[:-1]] for r in (g.exterior, *g.interiors)] for g in getattr(P, "geoms", [P]) if g.area > .001]
-        h0["walls"] = W; h0["doors"].append([-119.5, 4.25, 1.1, .12, "u", 0])
     for id in D:
         for i, f in enumerate(D[id]["floors"]):
             st = list(f["up"]) + (D[id]["floors"][i - 1]["up"] if i else []); en = [e for e in D[id]["entry"] if (e[3] if len(e) > 3 else 0) == i]
             if id == "himalaya" and i < 4: en += [[-67.4, 1.2], [-119.4, 3.6], [-126.6, 3.8], [-92.3, 3.6]]
+            if id == "himalaya" and i == 0: en += [[-28, 1.2], [-28, 3.2], [-110.2, 22.5]]
             if id == "vindhya" and i == 1: en += [[-0.64, -37.11]]
             jobs.append(((id, i), f, st, en))
+    # floors that have not changed since the last run are taken from the cache
+    import hashlib; me = open(os.path.abspath(__file__), "rb").read(); CA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cache", "furnished"); os.makedirs(CA, exist_ok=True)
+    tag = lambda j: os.path.join(CA, "_".join(map(str, j[0])) + "_" + hashlib.md5(me + json.dumps(j[1:], sort_keys=True).encode()).hexdigest() + ".json"); tags = {j[0]: tag(j) for j in jobs}; todo = []
+    for j in jobs:
+        if os.path.exists(tags[j[0]]): D[j[0][0]]["floors"][j[0][1]] = json.load(open(tags[j[0]]))
+        else: todo.append(j)
+    print("unchanged floors", len(jobs) - len(todo)); jobs = todo
     with Pool(max(1, min(6, os.cpu_count() - 2))) as p:
-        for (id, i), f, st, cut in p.imap_unordered(floor, jobs): D[id]["floors"][i] = f; print(id, i, st, "pieces", len(f["fit"]), "chairs", len(f["chairs"]), "taken out", cut, flush=True)
+        for (id, i), f, st, cut in p.imap_unordered(floor, jobs): D[id]["floors"][i] = f; [os.remove(os.path.join(CA, q)) for q in os.listdir(CA) if q.startswith(f"{id}_{i}_")]; json.dump(f, open(tags[(id, i)], "w")); print(id, i, st, "pieces", len(f["fit"]), "chairs", len(f["chairs"]), "taken out", cut, flush=True)
     json.dump(D, open(OUT, "w"), separators=(",", ":")); print(os.path.getsize(OUT) // 1024, "KB")

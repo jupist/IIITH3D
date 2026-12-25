@@ -1,13 +1,8 @@
 """Vindhya, traced by hand from the floor drawings (automatic tracing took desks for walls and windows for doors).
 Metres in the building's own frame, u along the front, v towards the back; upper storeys are moved onto the ground floor's grid by align_blocks.py.
-Lines:  H v u0 u1 | doors     wall along u          V u v0 v1 | doors     wall along v          door = centre, or centre/width, with "o" for an opening without a door
-        P u,v u,v ...         curved or slanting wall        G u v w      gap in a P wall        C u v [w d]  column
-        @A6                   block the next rooms are in    R u v kind name|number              S u0 v0 u1 v1 axis side [well]   staircase to the next floor
-Seats:  X u v  this room's furniture is all listed here      K axis sign first step rows | u,u,u u,u  rows of chairs with desks (k: chairs only) facing +/- axis
-        Y u v deg  three desks round a point      D u v w d n [deg]  table with n chairs a side      O u v n  round table      F kind u v deg [sx sz]      B u v w d  bookshelf
-People's names on the drawings are left out."""
-import math
-from shapely.geometry import Polygon, LineString, Point, box
+The notation is explained in plan_lang.py. People's names on the drawings are left out."""
+import plan_lang
+from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 
 def octa(u0, v0, u1, v1, c, only="nw ne sw se"):          # rectangle with cut corners; n = low v
@@ -1623,54 +1618,6 @@ STAIR_A2 = "S -61 -32.4 -57.65 -26.65 v -1\n"
 FLOORS[0] += STAIR_A2
 ENTRY = [(-1.4, 41, 3.4, 0, 1), (-56.6, 36.4, 2.6, 0, 1), (57.7, 36.1, 2.8, 0, 1), (-56.8, -38.4, 2.4, 0, -1), (1.2, -38.3, 2.4, 0, -1), (58, -38.5, 2.2, 0, -1)]
 
-def shell(): return unary_union(SHELL).buffer(.12, join_style=2).buffer(-.24, join_style=2).buffer(.12, join_style=2).simplify(.04)
-def parse(i, T=.14):
-    """-> walls (one shape), doors [u, v, width, thickness, axis], rooms, stairs, columns"""
-    W, cut, doors, rooms, st, cols, gaps, curved = [], [], [], [], [], [], [], []; blk = ""
-    for ln in (COMMON + FLOORS[i]).splitlines():
-        if not ln.strip(): continue
-        k = ln.split()
-        if k[0] in "HV" and len(k[0]) == 1:
-            a, _, d = ln[2:].partition("|"); c, p, q = map(float, a.split()); u = k[0] == "H"
-            W.append(box(p - T / 2, c - T / 2, q + T / 2, c + T / 2) if u else box(c - T / 2, p - T / 2, c + T / 2, q + T / 2))
-            for t in d.split():
-                o = t.endswith("o"); t = t.rstrip("o"); s, _, w = t.partition("/"); s = float(s); w = float(w or .95); assert p < s < q, ln
-                cut.append(box(s - w / 2, c - .2, s + w / 2, c + .2) if u else box(c - .2, s - w / 2, c + .2, s + w / 2))
-                doors.append([round(s if u else c, 2), round(c if u else s, 2), w, T, k[0] == "H" and "u" or "v"] + (["open"] if o else []))
-        elif k[0] == "P": curved.append(LineString([tuple(map(float, p.split(","))) for p in k[1:]]).buffer(.06, cap_style=2, join_style=1, quad_segs=2))
-        elif k[0] == "G": gaps.append(Point(float(k[1]), float(k[2])).buffer(float(k[3]) / 2 + .02))
-        elif k[0] == "C": cols.append([float(k[1]), float(k[2]), *(map(float, k[3:5]) if len(k) > 3 else (.32, .5)), 0])
-        elif k[0] == "S": st.append([*map(float, k[1:5]), k[5], int(k[6]), *map(float, k[7:8])])
-        elif k[0][0] == "@": blk = k[0][1:]
-        elif k[0] == "R":
-            n, _, num = ln.split(None, 4)[4].partition("|"); rooms.append([n, (blk + "-" + num.replace(" ", "")) if num else "", float(k[1]), float(k[2]), k[3]])
-        else: raise ValueError(ln)
-    walls = unary_union([unary_union(W).difference(unary_union(cut)), unary_union(curved).difference(unary_union(gaps))])
-    return walls, doors, rooms, st, cols
-
-def seats(i):
-    """-> furniture as sets that stand or go together: [kind, u, v, facing, width scale, depth scale], shelves, and a point in each room that is listed in full"""
-    sets, shelves, full = [], [], []; at = lambda u, v, a, d: (u + math.cos(a) * d, v + math.sin(a) * d)
-    for ln in SEATS[i].splitlines():
-        k = ln.split()
-        if not k or k[0][0] == "@": continue
-        if k[0] in "Kk":
-            a, _, g = ln.partition("|"); _, ax, sg, p, st, n = a.split(); f = (0 if ax == "u" else math.pi / 2) + (0 if sg == "+" else math.pi); st = float(st) * 1.0
-            for q in range(int(n)):
-                for grp in g.split():
-                    P = [float(x) for x in grp.split(",")]; c = float(p) + st * q; w = P[-1] - P[0] + .74; m = (P[0] + P[-1]) / 2; uv = (lambda x: (c, x)) if ax == "u" else (lambda x: (x, c))
-                    sets.append([["chair", *uv(x), f, 1, 1] for x in P] + ([["cdesk", *at(*uv(m), f, .52), f, round(w / 1.2, 3), 1]] if k[0] == "K" else []))
-            continue
-        if k[0] == "F": u, v, a = map(float, k[2:5]); sets.append([[k[1], u, v, math.radians(a), *(map(float, k[5:7]) if len(k) > 5 else (1, 1))]]); continue
-        x = list(map(float, k[1:]))
-        if k[0] == "X": full.append(x)
-        elif k[0] == "B": shelves.append(x)
-        elif k[0] == "Y": sets.append([t for j in range(3) for b in [math.radians(x[2] + 120 * j)] for t in (["work", *at(x[0], x[1], b, .73), b + math.pi, .98, 1], ["chair", *at(x[0], x[1], b, 1.38), b + math.pi, 1, 1])])
-        elif k[0] == "O": sets.append([["rtable", x[0], x[1], 0, 1, 1]] + [["chair", *at(x[0], x[1], b, .74), b + math.pi, 1, 1] for j in range(int(x[2])) for b in [2 * math.pi * j / x[2]]])
-        elif k[0] == "D":
-            u, v, w, d, n = x[:5]; g = math.radians(x[5]) if len(x) > 5 else 0; T = [["mtable", u, v, g + math.pi / 2, w, d]]
-            for j in range(int(n)):
-                for e in (-1, 1): c = at(*at(u, v, g, (j - (n - 1) / 2) * w / n), g + math.pi / 2, e * (d / 2 + .3)); T.append(["chair", *c, g - e * math.pi / 2, 1, 1])
-            sets.append(T)
-        else: raise ValueError(ln)
-    return sets, shelves, full
+def shell(i=0): return unary_union(SHELL).buffer(.12, join_style=2).buffer(-.24, join_style=2).buffer(.12, join_style=2).simplify(.04)
+def parse(i): return plan_lang.parse(COMMON + FLOORS[i])
+def seats(i): return plan_lang.seats(SEATS[i])
