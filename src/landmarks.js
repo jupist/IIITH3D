@@ -1,5 +1,6 @@
 // Hand-built landmarks, placed from survey geometry and modelled after the reference photographs. Artwork is original.
 import * as THREE from 'three'; import { buildSlope } from './slope.js'; import { roundStairs } from './round.js'; import { kohliFront } from './kohli.js';
+import { kohliBoards } from './labs.js';
 import { Geo, hex, rng, ccw, inPoly, inRings } from './geo.js';
 import { frame, fbox, sign, longest, shed } from './buildings.js';
 import { cv, tex, textTex, U } from './textures.js';
@@ -64,6 +65,7 @@ export function buildLandmarks({ scene, w, mats, world, plan, extra }) {
   { // lettering on a flat wall (at a point in the plan) or round a curve
     const letter = (t, at, y0, h, arc) => { const C = cv(2048, 256), x = C.getContext('2d'); x.font = '700 190px "Century Gothic", Futura, Arial'; const L = x.measureText(t).width; C.width = Math.min(4096, Math.ceil(L)); x.font = '700 190px "Century Gothic", Futura, Arial'; x.textBaseline = 'middle'; x.scale(C.width / L, 1); x.fillStyle = '#1d3a5c'; x.fillText(t, 0, 134); const P = [], Q = [], I = [], n = arc ? 18 : 1, w = h * 1.2 * L / 256; for (let i = 0; i <= n; i++) { const e = i / n; let u, v; if (arc) { const a = Math.PI / 2 - (e - .5) * arc.span; u = arc.c[0] + Math.cos(a) * arc.A; v = arc.c[1] + Math.sin(a) * arc.B; } else { u = at[0] + (e - .5) * w; v = at[1]; } const p = HB.L(u, v); for (const j of [0, 1]) { P.push(p[0], y0 + j * h * 1.2, -p[1]); Q.push(e, j); } if (i < n) I.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(Q, 2)); g.setIndex(I); g.computeVertexNormals(); scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex(C, { rep: false }), alphaTest: .4, roughness: .5, side: THREE.DoubleSide }))); };
+    kohliBoards({ K: local(HB, 0, 0), B: HB, world, scene });
     kohliFront({ G, K: local(HB, 0, 0), B: HB, world, plant, addSign, face, letter });
     // tensile membrane over the atrium
     const Q = local(HB, -122.7, -9), y0 = 20.9, su = 5.4, sv = 10.4, H = (a, b) => y0 + .5 + 2.6 * Math.pow(Math.max(0, 1 - Math.abs(b * 2 % 1 === 0 ? 0 : 0) - Math.abs(a) * .55), 1) * (.55 + .45 * Math.pow(Math.abs(Math.cos(b * Math.PI * 1.5)), 3)) - Math.abs(a) * .5; const n1 = 10, n2 = 30; for (let i = 0; i < n1; i++) for (let j = 0; j < n2; j++) { const V = (p, q) => { const a = p / n1 * 2 - 1, b = q / n2 * 2 - 1; return Q.P(a * su, b * sv, H(a, b)); }; const c = [.95, .91, .8]; G.quad('fabric', V(i, j), V(i, j + 1), V(i + 1, j + 1), V(i + 1, j), c); } for (const a of [-1, 1]) for (let k = 0; k <= 3; k++) Q.bm('metal', [a * su, 20, (k / 3 * 2 - 1) * sv], [a * su, y0 + .5, (k / 3 * 2 - 1) * sv], .14, WH); for (let k = 0; k <= 3; k++) { const b = k / 3 * 2 - 1; Q.bm('metal', [-su, y0 + .3, b * sv], [su, y0 + .3, b * sv], .12, WH); }

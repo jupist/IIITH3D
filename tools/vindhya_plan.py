@@ -99,7 +99,7 @@ R -50.7 -38 office Office|101
 R -47.2 -37.6 office Faculty cabin|103
 R -43.8 -37 office Faculty cabin|105
 R -40.3 -37 office Faculty cabin|107
-R -35 -37 lab Lab|109
+R -35 -37 lab CSTAR Lab|109
 H -33.05 -52.5 -35.2 | -49.6 -46.3 -42.9 -39.5
 V -48.85 -33.05 -26.2
 V -45.5 -33.05 -26.2
@@ -108,10 +108,10 @@ V -38.55 -33.05 -26.2
 V -35.2 -33.05 -26.2 | -32.3
 H -31.6 -35.2 -32.05 | -34.6
 R -50.7 -30.5 office Faculty cabin|102
-R -47.1 -30.5 lab Lab|104
-R -43.8 -30.5 lab Lab|106
-R -40.3 -30.5 lab Lab|108
-R -37 -30 lab Lab|110
+R -47.1 -30.5 lab CSTAR Lab|104
+R -43.8 -30.5 lab CSTAR Lab|106
+R -40.3 -30.5 lab CSTAR Lab|108
+R -37 -30 lab CSTAR Lab|110
 R -33.5 -29.4 office Faculty cabin|111
 R -30.3 -36.5 room Seating Area|
 H -34.95 -28.45 -4.1 | -27.6 -22.4 -19 -15.6 -12.2 -8.8 -5
@@ -264,7 +264,7 @@ H 1.7 -64 -57.65
 H 5.1 -64.5 -57.65
 R -60.7 .2 office Faculty cabin|107
 R -60.7 3.4 office Faculty cabin|108
-R -60.7 10 lab PhD Lab|109
+R -60.7 10 lab Structural Engineering Research Scholars Lab|109
 R -52.6 8.5 lab M.Tech. CASE Lab|110
 H 15.7 -60 -54.6 | -56.4/2.3o
 R -58.6 17.5 entrance Reception|
@@ -288,7 +288,7 @@ H -7.05 -17.6 -12.5
 R -15.5 -8.3 office Cabin|101
 R -16 -5 room TTO Outreach|
 V -26.3 -1.3 1.2 | 0/1.1
-R -31.7 1 lab Workshop|
+R -31.7 1 lab DST Prayas Shala Makers Lab|
 H .95 -25.8 -14.6 | -23.7o -20.4o -18.2o -15.5o
 V -22.9 .95 4
 V -19.5 .95 4
@@ -314,9 +314,9 @@ H -13.95 -7.8 -1.85
 H -13.95 .8 6.5
 H -21 -1.95 .95 | -.5/2.2o
 R -4.5 -17.3 lab Numerical Algorithms Lab|101
-R -4.5 -10.6 lab Anasaraka Lab|103
-R 3.3 -17.3 lab Anasaraka Lab|102
-R 3.3 -10.6 lab Anasaraka Lab|104
+R -4.5 -10.6 lab Anusaaraka Lab|103
+R 3.3 -17.3 lab Anusaaraka Lab|102
+R 3.3 -10.6 lab Anusaaraka Lab|104
 S -6.1 -1.1 -1.7 1.85 u 1
 R 3 .8 toilet Ladies Toilet|
 @B5
@@ -326,16 +326,16 @@ V 22 -10 -4 | -7.58 -4.6/.8
 H -6.95 22 25.4
 V 25.4 -10 -4
 R 16.5 -6.8 lab Cognitive Science Lab|102 A
-R 23.7 -8.4 lab Lab 1|101 B
-R 23.7 -5.6 lab Lab 2|101 C
+R 23.7 -8.4 lab Cognitive Science Lab 1|101 B
+R 23.7 -5.6 lab Cognitive Science Lab 2|101 C
 H -1.1 11.5 25.4 | 13.3 15.8 19.2 22.6
 V 15 -1.1 4.2
 V 18.45 -1.1 4.2
 V 21.85 -1.1 4.2
 R 13.2 1.2 office Faculty cabin|101 A
-R 16.7 1.2 lab Lab|102 B
-R 20.2 1.2 lab Lab|102 C
-R 23.5 .7 lab Lab|102 D
+R 16.7 1.2 lab Cognitive Science Lab|102 B
+R 20.2 1.2 lab Cognitive Science Lab|102 C
+R 23.5 .7 lab Cognitive Science Lab|102 D
 V 25.4 -4 -1.1 | -2.5/1.4
 V 28.85 -3.7 -1.3 | -2.5/1.3
 H -1.35 25.4 42.6 | 26.9/1.1 30.1 33.5 36.8
@@ -350,7 +350,7 @@ V 35.6 -10.6 -7.5
 H -7.5 35.6 37.35 | 36.4/.8
 H -6.1 39 42.6 | 40.5
 V 39 -6.1 -3.6 | -5.2/.8
-R 31.5 -6.6 lab Biometrics Lab|105
+R 31.5 -6.6 lab Security Identity Lab|105
 R 36.5 -9 utility Service room|
 R 38.2 -7 room Room|106
 R 40.8 -4.9 office Cabin|107
@@ -361,7 +361,7 @@ V -76.7 21.6 26.3 | 23.3
 H 26.3 -80.4 -76.7
 H 35.9 -80.4 -68.85 | -79.1 -70
 R -78.4 24.3 office Cabin|103
-R -74.5 30 lab EERC Center|
+R -74.5 30 lab Earthquake Engineering Research Center (EERC)|
 R -75 38.3 classroom Classroom|
 @C2
 S -65.1 19.7 -59.95 24.1 u 1
@@ -567,7 +567,7 @@ H -31.45 -78 -67.75 | -74.9 -71.75 -70.4
 V -74.3 -31.45 -27.8
 V -71.1 -31.45 -27.8
 R -73 -35.5 lab LSI Research Lab|
-R -73 -39.7 lab PhD Workstations|
+R -73 -39.7 lab LSI PhD Workstations|
 R -76 -29.8 office Faculty cabin|
 R -72.7 -29.8 office Faculty cabin|
 R -69.6 -29.8 office Faculty cabin|
@@ -605,8 +605,8 @@ H -34.95 -32.05 -28.45 | -30.2
 H -33.1 -52.5 -28.45 | -50 -44 -40.6 -32.8 -30.3
 V -47.4 -33.1 -26.2
 V -37.2 -33.1 -26.2
-R -50 -30 lab Lab|202
-R -42.4 -30.2 lab Workstations|203
+R -50 -30 lab SPCRC Lab|202
+R -42.4 -30.2 lab SPCRC Workstations|203
 R -34.6 -30 meeting Meeting Room|210
 R -30.2 -36.6 utility Service room|212
 R -30.2 -31.8 utility Service room|211
@@ -622,14 +622,14 @@ R -26.8 -36.1 office Admin|
 R -23.3 -38.6 office Faculty cabin|215
 R -19.9 -38.6 office Faculty cabin|216
 R -16.4 -38.6 office Faculty cabin|217
-R -9.5 -37.5 lab Workstations|220
+R -9.5 -37.5 lab SPCRC Workstations|220
 H -33.1 -28.45 -11.2 | -25.7 -19.7 -17.2 -12
 V -23.2 -33.1 -26.2
 V -14.65 -33.1 -26.2
 H -31.3 -14.65 -11.2
 V -11.2 -33.1 -26.2
-R -25.8 -30 lab Workstations|213
-R -18.9 -30 lab Workstations|218
+R -25.8 -30 lab SPCRC Workstations|213
+R -18.9 -30 lab SPCRC Workstations|218
 R -12.9 -32.2 food Pantry|219
 V -9.5 -33.1 -30.9
 H -33.1 -9.5 -4.1 | -8.6
@@ -724,7 +724,7 @@ R -60.8 -11 lab CITE Lab|204
 H -12.4 -55.15 -49 | -54.2
 H -8.6 -55.15 -51 | -54.4
 H -3.75 -55.15 -52.6
-R -52.6 -17 lab Building Control Lab|202
+R -52.6 -17 lab Building Control and Communication Lab|202
 R -52.8 -10.8 office Faculty cabin|203
 R -54 -6.3 room Room|
 H -5 -62.5 -57.65
@@ -740,7 +740,7 @@ H 10.85 -64.5 -57.65
 V -60.2 4 13.8 | 6.5 8.2 12.9
 H 13.8 -64 -57.65 | -58.5
 V -60.2 13.8 15.8 | 14.8
-R -60.8 1.4 lab Building Controls Lab|205
+R -60.8 1.4 lab Building Controls and Communication Lab|205
 R -62.1 5.6 lab Test Room 2|
 R -62.1 9 lab Test Room 1|
 R -59 7.5 lab FDD Lab|205
@@ -801,7 +801,7 @@ R -4.5 -15 lab Applied Lab|202
 R -2.8 -11.6 utility Store|204
 R -5 -9.2 office Office|205
 R 3.3 -17 lab Applied Lab for CVIT|206
-R 3.3 -10 lab Lab|207
+R 3.3 -10 lab Applied Lab|207
 S -6.1 -1.1 -1.7 1.85 u 1
 R 3 .8 toilet Gents Toilet|
 @B5
@@ -817,11 +817,11 @@ R 23.7 -7 classroom Stage|
 R 27 -6 room Seating Area|204
 R 30.4 -6.4 office Faculty cabin|206-A
 R 34 -6.4 office Faculty cabin|206-B
-R 39 -6.4 lab Workstations|206-C
+R 39 -6.4 lab SERC Workstations|206-C
 H -1.35 11.5 42.6 | 12.9 24.8 29.4 32.8 36.2 41.7
 V 15 -1.35 4.2
 R 13.2 1.2 meeting Conference Room|201
-R 20 1.2 lab PhD Lab|203
+R 20 1.2 lab SERC PhD Lab (VLEAD)|203
 V 32.1 -1.35 4.2
 V 35.45 -1.35 4.2
 V 38.9 -1.35 4.2
@@ -855,17 +855,17 @@ H 31.2 -51.75 -29.5 | -49.8 -44.6 -36.8 -32.3
 V -49.05 21 31.2
 V -41.45 21 31.2
 R -50.4 27 toilet Ladies Toilet|213
-R -45.2 26.4 lab Workstations|211
-R -37.2 26.4 lab Workstations|208
+R -45.2 26.4 lab CIE Workstations|211
+R -37.2 26.4 lab CIE Workstations|208
 H 32.95 -51.95 -29.5 | -48.3 -42.3 -36.9 -33.9 -30
 V -45.4 32.95 41.6
 V -39.1 32.95 41.6
 V -36.2 32.95 35.65
 H 35.65 -36.2 -33
 V -33 32.95 36.3
-R -48.6 37 lab Workstations|212
-R -42.2 37 lab Workstations|210
-R -36.6 38 lab Workstations|209
+R -48.6 37 lab CIE Workstations|212
+R -42.2 37 lab CIE Workstations|210
+R -36.6 38 lab CIE Workstations|209
 R -34.6 34.3 utility Service room|207
 R -31.2 34.6 utility AHU Room|205
 V -33 21.6 31.2
@@ -875,19 +875,19 @@ H 31.2 -29.5 -10.75 | -25.4 -22 -16.9 -15.1
 V -24.75 21 31.2
 V -20.1 21 31.2
 V -16 21 31.2
-R -27.2 26 lab Workstations|204
-R -22.4 26 lab Workstations|
-R -18 26 lab Workstations|202-B
-R -13.2 26 lab Workstations|202-A
+R -27.2 26 lab CIE Workstations|204
+R -22.4 26 lab CIE Workstations|
+R -18 26 lab CIE Workstations|202-B
+R -13.2 26 lab CIE Workstations|202-A
 H 32.95 -29.5 -10.75 | -25.4 -13
 V -29.5 32.95 41
 V -21.1 32.95 41.6 | 36 37.6
 H 36.8 -21.1 -17.3
 V -17.3 32.95 41.6
-R -25.4 37 lab Workstations|203
+R -25.4 37 lab CIE Workstations|203
 R -19.2 35 office Cabin|
 R -19.2 38.8 office Cabin|
-R -14 37 lab Workstations|201
+R -14 37 lab CIE Workstations|201
 V -10.75 21.6 31.2
 V -10.75 32.95 41
 V -9.1 26.1 31.2
@@ -914,7 +914,7 @@ P 11.5,34.3 13.5,34 15,33.4 16.2,33 18.5,33.1 20.8,33.4
 G 15.6 33.2 1
 P 11.5,35.9 13.2,36.8 14.6,38.4 15.1,41
 G 13.2 36.8 .95
-R 18 37 lab Lab 1|202
+R 18 37 lab CIE Lab 1|202
 R 13 39 office Cabin|
 P 26.6,31.5 25.8,30.2 24.5,29.6 23,29.7 21.6,30.6 20.8,32.2 21,34 22.1,35.2 23.6,35.6 25,35.3 26.2,34.3 26.7,33.3
 R 23.6 32.6 meeting Discussion Pod|
@@ -980,8 +980,8 @@ R -73 -30.5 lab CCNSB Dry Lab|
 @A2
 V -61.4 -38.3 -33.2 | -34.6
 H -33.2 -67.75 -61.25 | -66.8
-R -64.5 -35.6 lab Science Lab|301
-R -64.5 -31.6 lab Science Lab|302
+R -64.5 -35.6 lab CCNSB Science Lab|301
+R -64.5 -31.6 lab CCNSB Science Lab|302
 R -57 -36 room Lobby|
 R -53.7 -34.3 lift Lift|
 R -53.7 -28 utility Store|
@@ -995,7 +995,7 @@ H -34.95 -52.5 -48.9
 H -34.95 -47.6 -41.5
 R -49 -39 office Faculty cabin|303
 R -50.7 -36.3 office Faculty cabin|302
-R -46.2 -36.3 lab Instrument Room|304
+R -46.2 -36.3 lab CCNSB Instrument Room|304
 V -41.5 -41.2 -34.95 | -37
 V -40.35 -41.2 -34.95 | -37
 R -43.1 -37.6 office Faculty cabin|306
@@ -1021,7 +1021,7 @@ V -25 -41.2 -34.95
 V -11.2 -41.2 -34.95
 V -7.8 -41.2 -34.95
 R -26.6 -37 office Faculty cabin|313/A
-R -18 -36.4 lab Lab|313
+R -18 -36.4 lab CCNSB Lab|313
 R -9.5 -37.2 office Faculty cabin|313/C
 H -37.6 -7.8 -4.1 | -7.2
 V -6.6 -37.6 -34.95 | -36
@@ -1034,7 +1034,7 @@ H -30.1 -28.45 -24.9 | -25.6
 V -14.65 -33.05 -26.2
 R -26.8 -31.6 office Faculty cabin|
 R -26.8 -28.6 office Faculty cabin|
-R -19.6 -32.2 lab Lab|314
+R -19.6 -32.2 lab CCNSB Lab|314
 H -31.2 -14.65 -11.2
 V -11.2 -33.05 -26.2
 R -12.9 -32.2 room Open Space|
@@ -1069,11 +1069,11 @@ R 29.8 -37.4 office Faculty cabin|310
 H -33.2 10.95 34.95 | 14.9 20.6 23 26.4 29.9 32.3
 V 24.65 -33.2 -26.2
 V 28.15 -33.2 -26.2
-R 14.4 -30 lab Lab|302
+R 14.4 -30 lab CSG Lab|302
 R 19.6 -32.1 meeting Discussion Room|305
-R 22.9 -30 lab Lab|306
-R 26.4 -30 lab Lab|307
-R 29.8 -30 lab Lab|309
+R 22.9 -30 lab CSG Lab|306
+R 26.4 -30 lab CSG Lab|307
+R 29.8 -30 lab CSG Lab|309
 R 33.2 -36.6 utility Service room|311
 H -30.2 31.5 34.95
 R 33.2 -31.7 utility Service room|312
@@ -1096,9 +1096,9 @@ R 53.8 -35.9 room Waiting|
 H -33.2 34.95 55.6 | 37.3 43.4 46.9 52.7
 V 39.8 -33.2 -26.2
 V 50.25 -33.2 -26.2
-R 37.3 -31.8 lab MS Lab|314
-R 45 -32 lab UG / M.Tech. Lab|315
-R 52.7 -31 lab Cubicles|321
+R 37.3 -31.8 lab CVEST MS Lab|314
+R 45 -32 lab CVEST UG / M.Tech. Lab|315
+R 52.7 -31 lab CVEST Cubicles|321
 V 55.6 -40.5 -26.5 | -34.1/1.6o
 @A6
 R 58 -35.6 room Lobby|
@@ -1129,8 +1129,8 @@ H -17.6 50.7 56.7
 H -9.7 50.7 56.7
 H -6.95 51.4 56.7
 R 54.2 -19.4 meeting Conference Room|302
-R 54.2 -13.6 lab Workstations|303
-R 54.2 -8.3 lab Workstations|307
+R 54.2 -13.6 lab CVEST Workstations|303
+R 54.2 -8.3 lab CVEST Workstations|307
 V 58.65 -21 -3.4 | -18.2 -9.8 -6.1
 H -17.35 58.65 66
 V 62 -21 -17.35 | -18.1
@@ -1183,9 +1183,9 @@ H -19.2 -55.15 -49
 H -11.5 -55.15 -49.8
 H -8.6 -55.15 -51
 H -3.75 -55.15 -52.6
-R -52.6 -20.9 lab Workstations|301
-R -52.6 -15 lab Workstations|303
-R -52.7 -10 lab Workstations|307
+R -52.6 -20.9 lab CCNSB Workstations|301
+R -52.6 -15 lab CCNSB Workstations|303
+R -52.7 -10 lab CCNSB Workstations|307
 R -54 -6.2 office Work Area|308
 H -5 -62.5 -57.65
 H -1.5 -62.5 -57.65
@@ -1213,8 +1213,8 @@ H 1.8 -55.15 -49.8
 H 4.5 -55.15 -49.8 | -52.4
 H 12.6 -55.15 -49
 R -54 .2 office Faculty cabin|310/A
-R -52.6 3.1 lab Workstations|311
-R -52.6 8.6 lab Workstations|
+R -52.6 3.1 lab CCNSB Workstations|311
+R -52.6 8.6 lab CCNSB Workstations|
 R -52.6 14.2 meeting Conference Room|316
 H 15.7 -60 -54.6 | -56.4/2.3o
 @B3
@@ -1251,7 +1251,7 @@ H -1.35 -40.3 -12.5 | -37.4 -32.7 -27.2 -21.3
 V -33.3 -1.35 4.1
 V -29.85 -1.35 2.4
 V -26.55 -1.35 2.4
-R -36.8 1.2 lab Workstations|302
+R -36.8 1.2 lab Robotics Workstations|302
 R -31.6 1.2 office Cubicles|303
 R -28.2 -.1 utility Housekeeping Store|305
 R -19.6 0 lab Robotics Lab|311
@@ -1272,8 +1272,8 @@ H -3.65 11.4 42.6 | 12.2/.8 13.7 21.3 36.4
 V 13.1 -10 -3.65
 V 25.1 -10.6 -3.65 | -8.4/1.2 -4.7/1.2
 R 12.3 -6 utility Service room|301
-R 19 -6.6 lab Lab|302
-R 33.5 -6.8 lab Lab|310
+R 19 -6.6 lab Robotics Lab|302
+R 33.5 -6.8 lab Robotics Lab|310
 H -1.35 11.4 42.6 | 17.5 23.1 27.8 29.5 33 41.6
 V 20.7 -1.35 4.2
 V 25.35 -1.35 4
@@ -1370,7 +1370,7 @@ C -40.1 35.1
 V -33 21.6 41
 V -16.95 21 31.2
 H 31.2 -16.95 -10.75 | -16.2
-R -13.8 26.4 lab Workstations|
+R -13.8 26.4 lab CIE Workstations|
 R -23 33.4 food Cafeteria|
 C -24.7 31.2
 C -21 31.2

@@ -435,8 +435,8 @@ R -143.84 12.58 toilet Gents Toilet|
 R -143.84 15.67 office Faculty cabin|F3
 R -143.84 18.75 office Faculty cabin|F2
 R -143.84 21.69 office Faculty cabin|F1
-R -134.59 -7.48 lab Language Technologies Lab (LTRC), Wing 4|
-R -134.59 19.68 lab Language Technologies Lab (LTRC), Wing 1|
+R -134.59 -7.48 lab Language Technologies Research Center (LTRC), Wing 4|
+R -134.59 19.68 lab Language Technologies Research Center (LTRC), Wing 1|
 R -135.82 2.7 room Corridor|
 # Kohli block, east side
 V -104.62 -18.59 -4.27 | -15.44/.85 -11.86/.85 -10.5/.85 -7.02/.85
@@ -462,12 +462,12 @@ R -102.33 -16.43 office Faculty cabin|F10
 R -102.33 -12.88 office Faculty cabin|F9
 R -102.33 -9.49 office Faculty cabin|F8
 R -102.33 -5.94 office Interns' Room|F7
-R -110.82 -11.49 lab Language Technologies Lab (LTRC), Wing 3|
+R -110.82 -11.49 lab Language Technologies Research Center (LTRC), Wing 3|
 R -104.65 13.51 meeting Large Meeting Room|LM-1
 R -102.49 15.67 office Faculty cabin|F6
 R -102.49 18.75 office Faculty cabin|F5
 R -102.49 21.69 office Faculty cabin|F4
-R -108.35 20.91 lab Language Technologies Lab (LTRC), Wing 2|
+R -108.35 20.91 lab Language Technologies Research Center (LTRC), Wing 2|
 R -109.59 6.72 room Corridor|
 # Bodh block
 H -13.5 -85.78 -74.05 | -75.23/.9
@@ -768,9 +768,9 @@ R -143.74 12.76 toilet Gents Toilet|
 R -143.74 15.54 office Faculty cabin|F16
 R -143.74 18.78 meeting Interaction and Discussion Room|F15
 R -143.74 21.71 office Faculty cabin|F14
-R -134.79 -10.39 lab Visual Information Technology Lab (CVIT), Wing 4|
-R -134.49 22.63 lab Visual Information Technology Lab (CVIT), Wing 1|
-R -125.84 -14.09 lab Visual Information Technology Lab (CVIT)|
+R -134.79 -10.39 lab Center for Visual Information Technology (CVIT), Wing 4|
+R -134.49 22.63 lab Center for Visual Information Technology (CVIT), Wing 1|
+R -125.84 -14.09 lab Center for Visual Information Technology (CVIT), Wing 4|
 # Kohli block, east side
 V -118.74 -18.72 -8.85
 H -14.71 -110.57 -99.61 | -106.31/.8 -105.35/.8
@@ -802,7 +802,7 @@ R -103 -16.25 office Faculty cabin|F25
 R -102.23 -13.01 office Faculty cabin|F24
 R -102.23 -9.62 office Faculty cabin|F23
 R -102.23 -6.07 office Faculty cabin|F22
-R -111.34 -12.55 lab Visual Information Technology Lab (CVIT), Wing 3|
+R -111.34 -12.55 lab Center for Visual Information Technology (CVIT), Wing 3|
 R -108.25 13.53 meeting Meeting Room|
 R -102.39 11.21 office Faculty cabin|F21
 R -101.92 15.23 office Faculty cabin|F20
@@ -1060,8 +1060,8 @@ R -140.72 8.91 toilet Accessible Toilet|
 R -143.8 12.46 toilet Gents Toilet|
 R -141.64 18.02 classroom Open Class Room|
 R -134.24 -6.98 lab Cognitive Science Lab, Wing 4|
-R -134.24 21.41 lab Data Sciences and Analytics Centre (DSAC), Wing 1|
-R -125.59 -13.15 lab Cognitive Science Lab|
+R -134.24 21.41 lab Data Sciences and Analytics Center (DSAC), Wing 1|
+R -125.59 -13.15 lab Cognitive Science Lab, Wing 4|
 R -126.52 25.43 office Faculty cabin|F30
 R -123.74 25.43 meeting Discussion Room|F31
 R -135.47 2.59 room Corridor|
@@ -1090,7 +1090,7 @@ R -101.93 21.72 office Faculty cabin|F35
 R -108.57 21.41 office Faculty cabin|F33
 R -105.17 21.72 office Vacant Cabin|F34
 R -119.68 25.43 office Faculty cabin|F32
-R -111.04 18.02 lab Data Sciences and Analytics Centre (DSAC), Wing 2|
+R -111.04 18.02 lab Data Sciences and Analytics Center (DSAC), Wing 2|
 # D block
 H -13.53 -28.78 -20.34
 V -23.14 -13.53 -4.31 | -5.47/1.3

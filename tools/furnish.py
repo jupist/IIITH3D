@@ -11,6 +11,7 @@ def kind(name, cat, area):
     if cat == "lift" or cat == "atm": return cat
     if re.search(r"toilet|wash ?room|rest ?room", n): return "toilet"
     if re.search(r"stair|corridor|lobby|passage|foyer|void|shaft|duct|stage|green room|ante|vacant|open to|terrace|balcony|sit-out|court\b|courtyard|open space", n): return "none"
+    if cat == "lab" and re.search(r"\blab\b|workstations", n): return "open"   # "Building Control Lab" is no switch room
     if re.search(r"data cent|server|network|(?<!i-)hub", n): return "rack"
     if re.search(r"ahu|ups|electric|panel|power|ac room|dg |battery|lt room|control", n): return "power"
     if re.search(r"store|storage|janitor|record|xerox|godown|service room", n) or cat == "utility": return "store"
@@ -311,4 +312,8 @@ if __name__ == "__main__":
     print("unchanged floors", len(jobs) - len(todo)); jobs = todo
     with Pool(max(1, min(6, os.cpu_count() - 2))) as p:
         for (id, i), f, st, cut in p.imap_unordered(floor, jobs): D[id]["floors"][i] = f; [os.remove(os.path.join(CA, q)) for q in os.listdir(CA) if q.startswith(f"{id}_{i}_")]; json.dump(f, open(tags[(id, i)], "w")); print(id, i, st, "pieces", len(f["fit"]), "chairs", len(f["chairs"]), "taken out", cut, flush=True)
+    # the standing lab signboards in the Kohli block (src/labs.js) keep their spots
+    for f in D["himalaya"]["floors"][1:4]:
+        near = lambda x, y: any(abs(x - u) < 1.5 and abs(y - v) < 1.2 for u in (-133.75, -112.75) for v in (.95, 4.1))
+        f["fit"] = [t for t in f["fit"] if not near(t[1], t[2])]; f["chairs"] = [c for c in f["chairs"] if not near(c[0], c[1])]
     json.dump(D, open(OUT, "w"), separators=(",", ":")); print(os.path.getsize(OUT) // 1024, "KB")
