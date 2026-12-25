@@ -50,6 +50,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Himalaya's upper auditorium (205) | Rows, aisles and doors follow the plan; the height of each step and the stage end are estimates. The D block's fourth-floor mezzanine and the slide beside its atrium stairs are left out |
 | Kohli Research Block entrance and court | Positions from the ground and first-floor drawings; steps, stone path in red soil, light well, screen, canopy and staircase modelled from photographs. Exact slab layout and planting are approximate, and the screen shows a made-up welcome text |
 | Lab signs in Vindhya and the Kohli block | Lab names and rooms from the floor drawings, centre names from the institute's list of research centres. The door plates' blue and white follow the one plate visible in a campus photograph; the standing signboards in the Kohli block are designed without a photo |
+| Door plates | `tools/door_rooms.py` works out which rooms each door opens into; doors that only join two corridors have no plate, except at the ends of the CSTAR and CCNSB corridors in Vindhya A3 |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate. The rainbow lines on the spiral's drum are an original design in the spirit of its 2022 mural |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
 | Nilgiri's outside | After photographs: stone plinth, pointed verandah arches, open corner balconies and deep lettered porches. NILGIRI 1 is the end towards Vindhya and NILGIRI 3 the end towards the basketball court. Sizes are judged by eye |
@@ -107,4 +108,4 @@ The files in `public/data` are ready to use. Rebuilding them needs source drawin
 
 ## Checks
 
-With the dev server running, these load from the browser console: `tools/walktest.js` (entrances and stairs), `tools/hostel_test.js`, `tools/round_test.js` (round stairs, footbridge, C4 porch, Parijaat gate) `tools/touch_test.js` (phone walking stick) and `tools/audit.js` (every searchable room, blocked paths).
+With the dev server running, these load from the browser console: `tools/walktest.js` (entrances and stairs), `tools/hostel_test.js`, `tools/ride_test.js` (bicycle on the ramps, and every door plate against the rooms behind its door), `tools/round_test.js` (round stairs, footbridge, C4 porch, Parijaat gate) `tools/touch_test.js` (phone walking stick) and `tools/audit.js` (every searchable room, blocked paths).
