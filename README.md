@@ -1,0 +1,97 @@
+# IIIT Hyderabad, walkable
+
+A first-person 3D model of the IIIT Hyderabad campus that runs in the browser. This is an unofficial student project, not made or endorsed by the institute.
+
+## Run it
+
+```bash
+npm install
+```
+
+```bash
+npm run dev -- --port 5273
+```
+
+Then open <http://localhost:5273>. `npm run build` writes a static site to `dist/` that any web server can host.
+
+## Publish
+
+The live copy is <https://iiith3d.vercel.app>. To update it:
+
+```bash
+npx vercel build --prod && npx vercel deploy --prebuilt --prod
+```
+
+## Controls
+
+| Key | Action |
+|---|---|
+| W A S D, mouse | walk, look |
+| Shift, Space, C | run, jump, crouch |
+| Arrow keys | look around, for trackpads that switch off while a letter key is held |
+| R | keep walking or pedalling, hands free |
+| B | get on or off a bicycle |
+| W S A D on the bicycle | pedal, brake, steer. Shift sprints, Space brakes hard, E rings the bell, V changes view |
+| F | fly on or off |
+| M | map, search and teleport |
+| T | time of day |
+| G | guided tour |
+| P | save a photo |
+| N, U | sound, hide the interface |
+
+Touch and gamepad controls are also there. Detail (Low, Medium, High) is under Settings.
+
+## What is accurate and what is not
+
+| Part | Based on |
+|---|---|
+| Positions of buildings, roads and courts | OpenStreetMap |
+| Interiors of Himalaya, Vindhya, Nilgiri | CAD floor plans: walls, doors, stairs, columns, room names, and the tables and chairs they draw. The remaining furniture (desks, cupboards, toilets, pantries, racks, sofas) is chosen from each room's label and is not a record of what is really there |
+| Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate |
+| Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
+| Black gate at Parijaat Nivas | Position is a guess: the lane opening between the two walls |
+| Every other building | Exterior only |
+| Façades with published photographs | Modelled by eye from about 170 photos |
+| New Academic Block | Outline is real, the look is a guess |
+| Hostels and quarters without photos | Outline is real, windows and colours are approximate |
+| Auditorium seating and stage, porch numbers | Partly assumed |
+| Terrain | Real relief from public elevation data (about 30 m detail, smoothed). Overall rises and road slopes are right, small steps and kerbs are not. The drop from the basketball court through the amphitheatre to Bakul Nivas (about 4 m) is laid out by hand from photos, satellite imagery, mapped steps and local knowledge; its exact height is an estimate |
+| Research Street lamps | Shape from a daytime photograph. Their glow after dark is a guess |
+| Doors into about 150 rooms | The plans show none, so one was cut through the thinnest wall |
+| Trees | Placed where the satellite image shows canopy, plus rows along the avenues. Individual positions and species are approximate |
+
+Basements are left out. Murals, posters and banners are original designs, not copies of the real ones. People named on the plans are left out: their rooms read "Faculty cabin" or "Staff cabin". Server, power, strong and security rooms carry generic labels.
+
+## How it is put together
+
+| Path | Purpose |
+|---|---|
+| `tools/build_floors.py`, `tools/export_floors.py` | turn floor plans into `public/data/floors.json` |
+| `tools/build_world.py` | turns map data into `world.json` and `ground.webp` |
+| `tools/build_terrain.py` | turns elevation data into `terrain.bin` |
+| `tools/tidy_world.py`, `tools/open_rooms.py` | last data step: clear blocked paths and doors, open sealed rooms, generic labels |
+| `src/slope.js`, `src/bakul.json` | the amphitheatre, retaining walls and steps down to Bakul; the layout file is shared with `build_terrain.py` |
+| `src/terrain.js` | lifts the finished scene onto the terrain |
+| `src/bake.js`, `src/shadows.js` | merge fixed geometry into map tiles, cache sun shadows |
+| `src/bike.js` | bicycle physics, rider and cameras |
+| `src/buildings.js`, `src/landmarks.js`, `src/props.js` | buildings, special structures, street furniture |
+| `src/trees.js`, `src/people.js`, `src/sky.js`, `src/ground.js` | vegetation, people and traffic, sky, terrain |
+| `src/collide.js`, `src/player.js` | collision and walking |
+| `src/post.js`, `src/indoor.js`, `src/textures.js` | rendering, indoor light, materials |
+| `src/ui.js`, `src/audio.js` | interface and generated sound |
+| `tools/walktest.js` | walks every entrance and staircase automatically |
+| `tools/audit.js` | checks for blocked paths, doors and rooms, and renders review views (dev server only) |
+
+See [CREDITS.md](CREDITS.md) for sources and licences.
+
+## Rebuilding the data
+
+The files in `public/data` are ready to use. Rebuilding them needs source drawings and map downloads that are not in this repository. The order of the last steps is:
+
+1. `tools/tidy_world.py` clears doorways and paths
+2. `tools/build_hostel.py` gives Palash Nivas its doorways, stairs, windows and room furniture
+3. `tools/furnish.py` furnishes the other three buildings
+
+## Checks
+
+With the dev server running, these load from the browser console: `tools/walktest.js` (entrances and stairs), `tools/hostel_test.js`, `tools/round_test.js` (round stairs, footbridge, C4 porch, Parijaat gate) and `tools/audit.js` (every searchable room, blocked paths).

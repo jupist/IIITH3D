@@ -1,0 +1,8 @@
+node_modules/
+dist/
+tools/.venv/
+tools/cache/
+__pycache__/
+.vercel
+.env*
+.claude/

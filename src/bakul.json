@@ -1,0 +1,12 @@
+{
+  "about": "The drop from the basketball court to Bakul Nivas. Heights are metres above the amphitheatre floor, positions are [east, north]. Shared by tools/build_terrain.py and src/slope.js. Walls: high ground is on the right when walking along the points; the third number is the height of the retained ground.",
+  "seats": { "c": [-112.6, 291], "a0": 212, "a1": 285, "r0": 19.6, "tread": 0.88, "rise": 0.45, "rows": 9, "gates": [[241.5, 4.6], [265.3, 2.4]] },
+  "rim": 3.6, "court": 4.1, "hub": 3.9,
+  "road": { "a": [-50, 249], "b": [-81, 277], "from": 3, "to": 36, "ease": 5 },
+  "steps": { "a": [-50.4, 256.54], "b": [-66.4, 270.54], "n": 26 },
+  "walls": [
+    [[-105.457, 264.341, 3.6], [-107.268, 271.102, 3.6], [-103, 271.9, 3.6], [-99, 273.4, 3.65], [-95.5, 274.4, 3.65], [-92.6, 274.0, 3.7], [-89.5, 271.9, 3.7], [-85, 270.9, 3.75], [-79.8, 269.7, 3.8], [-59, 250.95, 3.9]],
+    [[-65.64, 271.41, 0.1], [-49.64, 257.41, 3.9], [-48.2, 255.9, 3.9], [-44, 258, 3.8], [-39.5, 263, 2.8], [-35, 268.5, 1.2]]
+  ],
+  "stage": { "c": [-111.8, 290.7], "r": 15.9, "from": 199.5, "to": 321, "back": [[-103.6, 283.4], [-107, 285.6], [-113, 286.6], [-119, 287.2]] }
+}
