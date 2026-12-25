@@ -48,7 +48,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Positions of buildings, roads and courts | OpenStreetMap |
 | Interiors of Himalaya, Vindhya and Nilgiri | Traced by hand from the floor plans, every block on every floor (six in Himalaya, three each in the others): walls, doors, stairs, lifts, floor openings, railings, room names, and the seating of the larger classrooms, labs, workspaces and the library. Furniture in the smaller rooms is chosen from the room's label |
 | Himalaya's upper auditorium (205) | Rows, aisles and doors follow the plan; the height of each step and the stage end are estimates. The D block's fourth-floor mezzanine and the slide beside its atrium stairs are left out |
-| Kohli Research Block entrance (steps, ramp, court, round staircase, curved balcony, front) | Positions from the ground and first-floor drawings, looks from photographs of the front and of the block's opening day. Planting, paving pattern, the openings from the court to the corridor and the hanging pots are approximate |
+| Kohli Research Block entrance and court | Positions from the ground and first-floor drawings; steps, stone path in red soil, light well, screen, canopy and staircase modelled from photographs. Exact slab layout and planting are approximate, and the screen shows a made-up welcome text |
 | Lab signs in Vindhya and the Kohli block | Lab names and rooms from the floor drawings, centre names from the institute's list of research centres. The door plates' blue and white follow the one plate visible in a campus photograph; the standing signboards in the Kohli block are designed without a photo |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate. The rainbow lines on the spiral's drum are an original design in the spirit of its 2022 mural |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
@@ -60,10 +60,11 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Hostels and quarters without photos | Outline is real, windows and colours are approximate |
 | Auditorium seating and stage, porch numbers | Partly assumed |
 | Terrain | Real relief from public elevation data (about 30 m detail, smoothed). Overall rises and road slopes are right, small steps and kerbs are not. The drop from the basketball court through the amphitheatre to Bakul Nivas (about 4 m) is laid out by hand from photos, satellite imagery, mapped steps and local knowledge; its exact height is an estimate |
-| Research Street lamps | Shape from a daytime photograph. Their glow after dark is a guess |
+| Research Street | Paving, tree beds, red kerbs, the auditorium drum with its arcade, D block's steps and stone walls, the silver jubilee sculpture, the red door and the banner slogans follow photographs and the satellite image. Sizes are judged by eye. The lamps' glow after dark is a guess |
+| Jagruti | The mascot banyan stands where the positions stored in 14 photographs agree; ring, slabs, board and tree shape follow the photographs |
 | Trees | Placed where the satellite image shows canopy, plus rows along the avenues. Individual positions and species are approximate |
 
-Basements are left out. Murals, posters and banners are original designs, not copies of the real ones. People named on the plans are left out: their rooms read "Faculty cabin" or "Staff cabin". Server, power, strong and security rooms carry generic labels.
+Basements are left out. Murals and posters are original designs, not copies of the real ones; the street's banners carry the real slogans in a design of my own. People named on the plans are left out: their rooms read "Faculty cabin" or "Staff cabin". Server, power, strong and security rooms carry generic labels.
 
 ## How it is put together
 
@@ -72,6 +73,7 @@ Basements are left out. Murals, posters and banners are original designs, not co
 | `tools/build_floors.py`, `tools/export_floors.py` | turn floor plans into `public/data/floors.json` |
 | `tools/himalaya_plan.py`, `vindhya_plan.py`, `nilgiri_plan.py` | The hand-traced plans, in the small notation read by `tools/plan_lang.py`; `tools/compare_plan.py` draws any floor beside its drawing |
 | `tools/floors_data.sh` | runs every step from the extracted floors to `public/data` |
+| `tools/jagruti.py`, `tools/street.py` | lay the ground around Jagruti and along Research Street; the structures are in `src/jagruti.js` and `src/street.js` |
 | `tools/build_world.py` | turns map data into `world.json` and `ground.webp` |
 | `tools/build_terrain.py` | turns elevation data into `terrain.bin` |
 | `tools/tidy_world.py`, `tools/open_rooms.py` | last data step: clear blocked paths and doors, open sealed rooms, generic labels |

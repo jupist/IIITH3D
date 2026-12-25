@@ -24,8 +24,16 @@ These 167 Wikimedia Commons photographs were looked at to get façades, colours 
 
 | Photograph | Author | Licence |
 |---|---|---|
+| [A board about Jagruti](https://commons.wikimedia.org/wiki/File:A_board_about_Jagruti.jpg) | Yakshitha | CC BY-SA 4.0 |
 | [A signboard inside IIIT-H Campus, Hyderabad, Telengana](https://commons.wikimedia.org/wiki/File:A_signboard_inside_IIIT-H_Campus,_Hyderabad,_Telengana.jpg) | Amitabha Gupta | CC BY 4.0 |
 | [Absence of students at a cafe](https://commons.wikimedia.org/wiki/File:Absence_of_students_at_a_cafe.jpg) | Radhika41 | CC BY 4.0 |
+| [Advanced Train The Trainer Day2 2025 14 12 27 356000](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025_14_12_27_356000.jpeg) | Yakshitha | CC BY-SA 4.0 |
+| [Advanced Train The Trainer Day2 2025 14 12 45 158000](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025_14_12_45_158000.jpeg) | Yakshitha | CC BY-SA 4.0 |
+| [Advanced Train The Trainer Day2 2025 14 13 14 968000](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025_14_13_14_968000.jpeg) | Yakshitha | CC BY-SA 4.0 |
+| [Advanced Train The Trainer Day2 2025 14 13 30 222000](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025_14_13_30_222000.jpeg) | Yakshitha | CC BY-SA 4.0 |
+| [Advanced Train The Trainer Day2 2025 14 13 47 442000](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025_14_13_47_442000.jpeg) | Yakshitha | CC BY-SA 4.0 |
+| [Advanced Train The Trainer Day2 2025 14 14 08 397000](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025_14_14_08_397000.jpeg) | Yakshitha | CC BY-SA 4.0 |
+| [Advanced Train The Trainer Day2 2025](https://commons.wikimedia.org/wiki/File:Advanced_Train_The_Trainer_Day2_2025.jpeg) | Yakshitha | CC BY-SA 4.0 |
 | [An old bench inside IIIT-H Campus, Hyderabad, Telengana](https://commons.wikimedia.org/wiki/File:An_old_bench_inside_IIIT-H_Campus,_Hyderabad,_Telengana.jpg) | Amitabha Gupta | CC BY 4.0 |
 | [Banyan tree at IIIT Hyderabad](https://commons.wikimedia.org/wiki/File:Banyan_tree_at_IIIT_Hyderabad.jpg) | Harikrshnaa | CC BY-SA 4.0 |
 | [Books Sales Bus](https://commons.wikimedia.org/wiki/File:Books_Sales_Bus.jpg) | Kasyap | CC0 |
@@ -168,6 +176,21 @@ These 167 Wikimedia Commons photographs were looked at to get façades, colours 
 | [International Institute of Information Technology, Hyderabad (12928)](https://commons.wikimedia.org/wiki/File:International_Institute_of_Information_Technology,_Hyderabad_%2812928%29.jpg) | Kalasagary | CC BY-SA 4.0 |
 | [International Institute of Information Technology, Hyderabad (55886)](https://commons.wikimedia.org/wiki/File:International_Institute_of_Information_Technology,_Hyderabad_%2855886%29.jpg) | Kalasagary | CC BY-SA 4.0 |
 | [International Institute of Information Technology, Hyderabad](https://commons.wikimedia.org/wiki/File:International_Institute_of_Information_Technology,_Hyderabad.jpg) | Kalasagary | CC BY-SA 4.0 |
+| [Jagruti in IIIT Hyderabad, Oct 2025](https://commons.wikimedia.org/wiki/File:Jagruti_in_IIIT_Hyderabad,_Oct_2025.jpg) | Kuldeepburjbhalaike | CC BY-SA 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 01](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_01.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 02](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_02.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 03](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_03.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 04](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_04.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 05](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_05.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 06](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_06.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 07](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_07.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 08](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_08.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 09](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_09.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 10](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_10.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 11](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_11.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 12](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_12.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 13](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_13.jpg) | Pinakpani | CC BY 4.0 |
+| [Jagruti, The Banyan Tree, mascot of IIIT of Hyderabad 14](https://commons.wikimedia.org/wiki/File:Jagruti,_The_Banyan_Tree,_mascot_of_IIIT_of_Hyderabad_14.jpg) | Pinakpani | CC BY 4.0 |
 | [Janmashtami](https://commons.wikimedia.org/wiki/File:Janmashtami.jpg) | MavericTG | CC BY-SA 4.0 |
 | [Monument at IIIT Hyderabad](https://commons.wikimedia.org/wiki/File:Monument_at_IIIT_Hyderabad.jpg) | Kasyap | CC0 |
 | [Nature 33](https://commons.wikimedia.org/wiki/File:Nature_33.jpg) | Harshavardhan thatipamula | CC BY-SA 4.0 |
@@ -182,6 +205,11 @@ These 167 Wikimedia Commons photographs were looked at to get façades, colours 
 | [Spiral formation of a young banana leaf.](https://commons.wikimedia.org/wiki/File:Spiral_formation_of_a_young_banana_leaf..jpg) | Archies2804 | CC BY-SA 4.0 |
 | [Sunset (85808)](https://commons.wikimedia.org/wiki/File:Sunset_%2885808%29.jpg) | Kalasagary | CC BY-SA 4.0 |
 | [Sunset light near the Vindhya C6 building, Hyderabad, India](https://commons.wikimedia.org/wiki/File:Sunset_light_near_the_Vindhya_C6_building,_Hyderabad,_India.jpg) | Gill jassu | CC BY-SA 4.0 |
+| [Transplanted Banyan Tree at IIIT-Hyderabad, India 14 19 33 737000](https://commons.wikimedia.org/wiki/File:Transplanted_Banyan_Tree_at_IIIT-Hyderabad,_India_14_19_33_737000.jpeg) | Brihaspati | CC BY-SA 4.0 |
+| [Transplanted Banyan Tree at IIIT-Hyderabad, India 14 19 49 036000](https://commons.wikimedia.org/wiki/File:Transplanted_Banyan_Tree_at_IIIT-Hyderabad,_India_14_19_49_036000.jpeg) | Brihaspati | CC BY-SA 4.0 |
+| [Transplanted Banyan Tree at IIIT-Hyderabad, India 14 20 01 374000](https://commons.wikimedia.org/wiki/File:Transplanted_Banyan_Tree_at_IIIT-Hyderabad,_India_14_20_01_374000.jpeg) | Brihaspati | CC BY-SA 4.0 |
+| [Transplanted Banyan Tree at IIIT-Hyderabad, India 14 20 18 233000](https://commons.wikimedia.org/wiki/File:Transplanted_Banyan_Tree_at_IIIT-Hyderabad,_India_14_20_18_233000.jpeg) | Brihaspati | CC BY-SA 4.0 |
+| [Transplanted Banyan Tree Jagruti Signboard at IIIT-H](https://commons.wikimedia.org/wiki/File:Transplanted_Banyan_Tree_Jagruti_Signboard_at_IIIT-H.jpg) | Brihaspati | CC BY-SA 4.0 |
 | [Tree beside the Vindhya C6 building, Hyderabad, India](https://commons.wikimedia.org/wiki/File:Tree_beside_the_Vindhya_C6_building,_Hyderabad,_India.jpg) | Gill jassu | CC BY-SA 4.0 |
 | [Tree tops and clouds](https://commons.wikimedia.org/wiki/File:Tree_tops_and_clouds.jpg) | Radhika41 | CC BY-SA 4.0 |
 | [Vindhya block at IIIT Gachibowli, Hyderabad](https://commons.wikimedia.org/wiki/File:Vindhya_block_at_IIIT_Gachibowli,_Hyderabad.jpg) | Adbh266 | CC BY-SA 4.0 |
