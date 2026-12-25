@@ -52,6 +52,10 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Lab signs in Vindhya and the Kohli block | Lab names and rooms from the floor drawings, centre names from the institute's list of research centres. The door plates' blue and white follow the one plate visible in a campus photograph; the standing signboards in the Kohli block are designed without a photo |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate. The rainbow lines on the spiral's drum are an original design in the spirit of its 2022 mural |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
+| Nilgiri's outside | After photographs: stone plinth, pointed verandah arches, open corner balconies and deep lettered porches. NILGIRI 1 is the end towards Vindhya and NILGIRI 3 the end towards the basketball court. Sizes are judged by eye |
+| Dining hall, painted walls, signpost | Entrance, gate, signpost and walls follow photographs taken on the road between the football ground and the New Academic Block. The paintings are original designs, and the steel sheeting that stood there during construction is left out |
+| Canteens | Vindhya canteen follows a photograph: a long open shed facing away from Vindhya. Its menu is made up. No photographs were found of the Juice, Chaat, BSB and David's canteens, so those are plain kiosks at their mapped places |
+| Hostel fronts | Palash's courtyards, Bakul, Kadamba and Parijat follow photographs and satellite imagery; exact window counts and the roof pavilions' sizes are estimates |
 | Black gate at Parijaat Nivas | On the lane beside Kadamba, just before it bends right; the gate's design is approximate |
 | Navjeevan | The banyan and its ring path are in the mapped spot; the tree's shape is modelled without a photo, and the ring is drawn wider than on the map so it clears the trunk |
 | Every other building | Exterior only |
@@ -77,6 +81,7 @@ Basements are left out. Murals and posters are original designs, not copies of t
 | `tools/build_world.py` | turns map data into `world.json` and `ground.webp` |
 | `tools/build_terrain.py` | turns elevation data into `terrain.bin` |
 | `tools/tidy_world.py`, `tools/open_rooms.py` | last data step: clear blocked paths and doors, open sealed rooms, generic labels |
+| `src/west.js`, `tools/west.py` | the dining hall's entrance, painted walls, Vindhya canteen and the hostels' roof pavilions, with the paths and yard they stand on |
 | `src/slope.js`, `src/bakul.json` | the amphitheatre, retaining walls and steps down to Bakul; the layout file is shared with `build_terrain.py` |
 | `src/terrain.js` | lifts the finished scene onto the terrain |
 | `src/bake.js`, `src/shadows.js` | merge fixed geometry into map tiles, cache sun shadows |
