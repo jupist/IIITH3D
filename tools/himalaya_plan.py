@@ -69,7 +69,7 @@ R -163.83 1.89 store Store Room|106
 R -159.11 0.78 toilet Ladies Toilet|
 R -156.61 2.06 toilet Accessible Toilet|
 R -156.47 3.78 lift Lift|
-R -167.17 7.17 office Manager Cabin 1|104
+R -167.17 7.17 office Academics Manager Cabin 1|104
 R -167.44 10.22 utility Store Room|
 R -167.44 12.44 room Print Room|
 R -163.83 12.17 room Print and ID Card Room|103
@@ -82,7 +82,7 @@ V -160.47 11.83 23.44 | 18/.9 19.33/.9
 H 14.25 -160.47 -155.61
 H 18.61 -160.47 -155.61
 R -164.67 17.53 office Academics Staff|
-R -158.14 16 office Manager Cabin 2|101
+R -158.14 16 office Academics Manager Cabin 2|101
 R -158.83 20.44 office Dean Cabin R&D|102
 # Kohli block, west side
 V -142.33 -9.72 -3.56 | -7.17/.9 -4.17/.9
@@ -107,7 +107,7 @@ G -132.25 -9.44 .9
 H -4.39 -137.06 -134.78 | -136.06/1.0
 V -146.28 0 5 | 2.56/1.5
 R -144.28 -12.5 office Faculty Cabin 5|
-R -140.11 -11.67 pantry Pantry|
+R -140.11 -11.67 pantry Kohli Block Pantry|
 R -144.28 -8.19 office Faculty Cabin 4|
 R -144.28 -5.14 office Faculty Cabin 3|
 R -144.28 -1.67 office Faculty Cabin 2|
@@ -116,8 +116,8 @@ R -135.11 -16.39 office Faculty Cabin 6|
 R -130.94 -16.94 office Faculty Cabin 7|
 R -128.86 -11.94 office Admin Office|
 R -129.42 -6.67 office Faculty Cabin 8|
-R -134.56 -10.28 meeting Conference Room|
-R -139.83 -6.39 seating Lounge|
+R -134.56 -10.28 meeting Kohli Block Conference Room|
+R -139.83 -6.39 seating Kohli Block Lounge|
 H 4.92 -139.69 -134.56 | -138.25/1.1
 H 9.53 -139.69 -134.56 | -135.61/1.05
 H 12.08 -137.11 -134.56
@@ -134,11 +134,11 @@ V -133.17 23.19 28.28
 R -137.06 8 entrance Entrance Lobby|
 R -142.06 21.33 meeting Faculty Meeting Hall|
 R -135.94 12.72 toilet Toilet|
-R -134 15.22 room Ante Room|
+R -134 15.22 room Kohli Block Ante Room|
 R -136.5 19.67 meeting Board Room|
 R -130.11 16.06 office Chairperson|
 R -135.11 24.67 office CEO Room|
-R -129.83 23.56 reception Reception|
+R -129.83 23.56 reception Kohli Block Reception|
 # Kohli block, east side
 H -4.31 -112.06 -109.28 | -110.44/1.1
 V -109.39 -18.61 -4.31
@@ -163,7 +163,7 @@ H 14.17 -112.06 -109.33
 H 14.17 -107.14 -99.28
 C -109.39 18.72 .6
 P -104.97,14.25 -104.56,15 -103.31,15.97 -102.06,16.89 -101.5,17.92
-R -110.67 11.33 store Store Room|
+R -110.67 11.33 store Exhibition Store Room|
 R -103.17 11.89 room Display Room|
 R -108.44 16.33 gallery Exhibition Hall|
 # Bodh block: toilets and service rooms
@@ -182,14 +182,14 @@ V -74.5 4.89 19.78
 H 9.5 -74.5 -63.28 | -72.5/1.2 -65.83/1.2
 R -75.78 8.11 classroom Lecture Hall LH-1|101
 R -73.56 11.72 classroom Lecture Hall LH-2|102
-R -68.56 7 room Lobby|
+R -68.56 7 room Lecture Hall Lobby|
 H -4.31 -61.89 -50.5 | -59.72/1.2 -52.25/1.2
 V -50.44 -19.17 0.28
 H 0.28 -50.44 -39.39 | -48.61/1.2 -41.81/1.2
 V -40.17 -0.11 5 | 2.56/1.5
 R -51.61 -11.67 classroom Lecture Hall LH-7|103
 R -49.53 -10.83 classroom Lecture Hall LH-8|104
-R -55.78 -1.67 room Lobby|
+R -55.78 -1.67 room Lecture Hall Lobby|
 R -45.22 2.5 room Corridor|
 H 4.81 -61.61 -39.39
 V -60.89 4.81 9.53 | 5.81/1.3o
@@ -225,7 +225,7 @@ C -9.72 -4.39 .65
 C -5.14 -4.39 .65
 C -18.97 0.28 .65
 C -9.72 0.28 .65
-R -25.78 -15.28 reception Reception|
+R -25.78 -15.28 reception D Block Reception|
 R -25.78 -9.44 utility Service room|
 R -26.89 -1.11 toilet Ladies Toilet|
 R -23.97 -3.33 utility Janitor Room|
@@ -262,8 +262,8 @@ R -27.17 8.72 toilet Gents Toilet|
 R -24.11 7.06 toilet Accessible Toilet|
 R -26.89 10.81 lift Lift|
 R -24.67 10.81 lift Lift|
-R -25.78 13.17 entrance Lobby|
-R -21.19 15.67 entrance Entrance|
+R -25.78 13.17 entrance D Block Lobby|
+R -21.19 15.67 entrance D Block Entrance|
 R -14.39 2.06 lab Mocap Lab|
 R -3.56 0.67 lab Controls and Dynamics Lab|
 R -3.56 5.67 office Faculty Cabin|
@@ -426,8 +426,8 @@ C -137.02 18.66 .6
 R -143.84 -11.96 office Faculty cabin|F13
 R -143.84 -8.87 office Faculty cabin|F12
 R -143.84 -5.94 office Faculty cabin|F11
-R -143.84 -1.92 meeting Meeting Room|
-R -139.21 -1 meeting Conference Room|SM-1
+R -143.84 -1.92 meeting LTRC Meeting Room|
+R -139.21 -1 meeting LTRC Conference Room|SM-1
 R -142.61 5.79 lift Lift|
 R -138.29 7.33 toilet Ladies Toilet|
 R -140.76 8.72 toilet Accessible Toilet|
@@ -463,7 +463,7 @@ R -102.33 -12.88 office Faculty cabin|F9
 R -102.33 -9.49 office Faculty cabin|F8
 R -102.33 -5.94 office Interns' Room|F7
 R -110.82 -11.49 lab Language Technologies Research Center (LTRC), Wing 3|
-R -104.65 13.51 meeting Large Meeting Room|LM-1
+R -104.65 13.51 meeting LTRC Large Meeting Room|LM-1
 R -102.49 15.67 office Faculty cabin|F6
 R -102.49 18.75 office Faculty cabin|F5
 R -102.49 21.69 office Faculty cabin|F4
@@ -485,7 +485,7 @@ R -81.77 -11.18 utility Service room|
 R -81.77 -6.55 utility Service room|
 R -75.6 8.26 classroom Lecture Hall LH-3|201
 R -73.44 11.35 classroom Lecture Hall LH-4|202
-R -68.5 7.33 room Lobby|
+R -68.5 7.33 room Lecture Hall Lobby|
 H -4.3 -61.71 -50.6 | -59.79/1.2 -52.6/1.2
 V -50.6 -18.9 0.3
 H 0.3 -50.6 -39.48 | -48.74/1.2 -41.95/1.2
@@ -495,7 +495,7 @@ V -60.84 4.93 9.56
 V -40.35 4.93 22.15 | 20.76/.95
 R -51.52 -10.57 classroom Lecture Hall LH-9|203
 R -49.67 -9.95 classroom Lecture Hall LH-10|204
-R -55.53 -0.69 room Lobby|
+R -55.53 -0.69 room Lecture Hall Lobby|
 R -45.35 3.01 room Corridor|
 R -50.9 21.22 auditorium Auditorium 205 (stage)|205
 # D block
@@ -546,21 +546,21 @@ C -18.97 9.47 .65
 C -9.78 9.47 .65
 C -18.97 14.02 .65
 C -9.78 14.02 .65
-R -23.56 -15.86 reception Reception|
-R -17.86 -15.59 meeting Meeting Room 1|
+R -23.56 -15.86 reception D Block Reception|
+R -17.86 -15.59 meeting D Block Meeting Room 1|
 R -14.39 -13.36 room Co-working Floor|
-R -14.7 -14.4 meeting Meeting Room 2|
+R -14.7 -14.4 meeting D Block Meeting Room 2|
 R -13 -12.39 office Work Room 1|1
 R -6.33 -12.39 office Work Room 2|2
 R -25.78 -5.59 utility Service room|
 R -26.89 -1.14 toilet Ladies Toilet|
 R -23.97 -3.23 utility Janitor Room|
-R -25.5 4.14 pantry Pantry|
+R -25.5 4.14 pantry D Block Pantry|
 R -27.17 8.72 toilet Gents Toilet|
 R -24.11 6.91 toilet Accessible Toilet|
 R -26.89 10.66 lift Lift|
 R -24.67 10.66 lift Lift|
-R -25.78 13.16 entrance Lobby|
+R -25.78 13.16 entrance D Block Lobby|
 R -21.19 14.83 room Outdoor Work Space|
 R -6.61 -5.86 office Accelerators|
 R -123.3 25.7 none Sit-out|
@@ -713,15 +713,15 @@ V -160.72 13.07 18.63
 H 15.21 -160.72 -156.06 | -158.36/.85
 H 18.63 -160.72 -150.44 | -158.36/.85 -152.25/.9
 R -167.94 3.77 office Director's Cabin|
-R -164.06 1.41 room Ante Room|
+R -164.06 1.41 room Director's Ante Room|
 R -161.5 0.85 toilet Toilet|
 R -159.33 1.13 toilet Ladies Toilet|
 R -156.97 3.91 lift Lift|
 R -162.67 7.24 office PA and Waiting|
 R -158.5 9.04 pantry Pantry|230
-R -169.06 10.29 meeting Conference Room|
-R -158.5 11.68 reception Waiting|
-R -158.5 13.77 store Store Room|
+R -169.06 10.29 meeting Director's Office Conference Room|
+R -158.5 11.68 reception Director's Office Waiting Area|
+R -158.5 13.77 store Outreach Store Room|
 R -158.5 17.1 office Outreach Office|
 R -162.94 18.91 office Outreach Staff|
 R -168.78 17.02 office Communication Manager|
@@ -729,7 +729,7 @@ R -168.5 19.6 office Statistical Cell|
 R -167.39 21.96 office Vacant Cabin|
 R -162.94 21.68 office Communication Cell|
 R -159.89 22.52 office Co-Innovation Cabin|
-R -153.64 19.18 meeting Meeting Room|
+R -153.64 19.18 meeting Outreach Meeting Room|
 R -153.5 12.24 room Corridor|
 # Kohli block, west side
 V -142.91 -13.94 -9.09 | -9.53/.75
@@ -759,7 +759,7 @@ C -137.05 18.71 .6
 R -144.67 -10.7 meeting Director's Discussion Room|F27
 R -140.97 -11.63 office Faculty cabin|F28
 R -134.79 -15.33 office Faculty cabin|F29
-R -142.51 -5.14 meeting Meeting Room|LM-2
+R -142.51 -5.14 meeting CVIT Large Meeting Room|LM-2
 R -136.34 -0.51 seating Open Lounge|
 R -142.76 5.81 lift Lift|
 R -138.34 7.2 toilet Ladies Toilet|
@@ -803,7 +803,7 @@ R -102.23 -13.01 office Faculty cabin|F24
 R -102.23 -9.62 office Faculty cabin|F23
 R -102.23 -6.07 office Faculty cabin|F22
 R -111.34 -12.55 lab Center for Visual Information Technology (CVIT), Wing 3|
-R -108.25 13.53 meeting Meeting Room|
+R -108.25 13.53 meeting MLL Meeting Room|
 R -102.39 11.21 office Faculty cabin|F21
 R -101.92 15.23 office Faculty cabin|F20
 R -101.77 20.47 office Faculty cabin|F19
@@ -827,7 +827,7 @@ R -81.71 -11.16 utility Service room|
 R -81.71 -6.53 utility Service room|
 R -75.54 8.28 classroom Lecture Hall LH-5|301
 R -73.38 11.37 classroom Lecture Hall LH-6|302
-R -68.44 7.36 room Lobby|
+R -68.44 7.36 room Lecture Hall Lobby|
 H -4.37 -61.81 -50.39 | -59.49/1.2 -52.18/1.2
 V -50.39 -19.03 0.26
 H 0.26 -50.39 -39.43 | -47.92/1.2 -41.07/1.2
@@ -837,7 +837,7 @@ V -60.73 4.89 9.98 | 5.81/1.4
 V -40.02 4.89 20.16 | 5.81/1.4
 R -51.37 -10.7 classroom Lecture Hall LH-11|303
 R -49.46 -9.93 classroom Lecture Hall LH-12|304
-R -55.63 -0.67 room Lobby|
+R -55.63 -0.67 room Lecture Hall Lobby|
 R -45.14 3.04 room Corridor|
 R -50.39 6.43 auditorium Auditorium 205|205
 # D block
@@ -883,7 +883,7 @@ C -19 9.46 .65
 C -9.75 9.46 .65
 C -19 14.07 .65
 C -9.75 14.07 .65
-R -24.61 -14.65 cafe Cafe|
+R -24.61 -14.65 cafe D Block Cafe|
 R -20.44 -15.76 seating Discussion Space|
 R -18.22 -12.71 lab Project Lab|
 R -13.5 -12.57 office Work Room 1|1
@@ -896,7 +896,7 @@ R -27.11 8.68 toilet Gents Toilet|
 R -24.19 6.88 toilet Accessible Toilet|
 R -27.03 10.63 lift Lift|
 R -24.69 10.63 lift Lift|
-R -26 13.13 entrance Lobby|
+R -26 13.13 entrance D Block Lobby|
 R -6.56 -6.04 office Accelerators|
 R -21.28 11.74 room Co-working Floor|
 """
@@ -1063,7 +1063,7 @@ R -134.24 -6.98 lab Cognitive Science Lab, Wing 4|
 R -134.24 21.41 lab Data Sciences and Analytics Center (DSAC), Wing 1|
 R -125.59 -13.15 lab Cognitive Science Lab, Wing 4|
 R -126.52 25.43 office Faculty cabin|F30
-R -123.74 25.43 meeting Discussion Room|F31
+R -123.74 25.43 meeting AARG Discussion Room|F31
 R -135.47 2.59 room Corridor|
 # Kohli block, east side
 V -118.54 -19.02 -8.83
@@ -1082,7 +1082,7 @@ V -121.41 23.17 28.82
 V -117.89 23.17 28.82
 C -109.34 18.7 .6
 C -109.34 14.1 .5 .3
-R -105.17 -5.13 auditorium Auditorium|
+R -105.17 -5.13 auditorium Wing 3 Auditorium|
 R -109.19 2.59 room Corridor|
 R -102.4 11.85 office Vacant Cabin|F37
 R -101.78 15.24 office Vacant Cabin|F36
@@ -1144,8 +1144,8 @@ C -5.14 4.92 .65
 C -18.95 9.47 .65
 C -9.73 9.47 .65
 C -9.73 13.86 .65
-R -24.62 -14.64 cafe Cafeteria|
-R -21.7 -11.36 meeting Meeting Room|
+R -24.62 -14.64 cafe D Block Cafeteria|
+R -21.7 -11.36 meeting D Block Meeting Room|
 R -25.73 -5.75 utility Service room|
 R -27.12 -0.89 toilet Ladies Toilet|
 R -23.92 -3.11 utility Janitor Room|
@@ -1154,16 +1154,16 @@ R -27.12 8.97 toilet Gents Toilet|
 R -24.14 7.17 toilet Accessible Toilet|
 R -26.92 10.78 lift Lift|
 R -24.62 10.78 lift Lift|
-R -25.73 13.14 entrance Lobby|
+R -25.73 13.14 entrance D Block Lobby|
 R -16.56 -12.69 office Faculty Cabin 1|
 R -12.67 -12.69 office Faculty Cabin 2|
 R -9.2 -12.56 office Faculty Cabin 3|
 R -5.73 -12.69 office Faculty Cabin 4|
 R -2.39 -12.69 office Faculty Cabin 5|
-R -2.95 8.42 meeting Conference Room|
+R -2.95 8.42 meeting D Block Conference Room|
 R -21.28 18.14 office Faculty Cabin 10|
-R -16.56 18.14 lab PhD Students|
-R -10 13.6 lab PhD Students|
+R -16.56 18.14 lab PhD Student Workstations|
+R -10 13.6 lab PhD Student Workstations|
 R -6.01 17.31 office Faculty Cabin 6|
 R -2.26 15.08 office Faculty Cabin 5|
 R -20.73 2.86 room Research Floor|
@@ -1305,16 +1305,16 @@ C -5.12 4.88 .65
 C -18.98 9.43 .65
 C -9.73 9.43 .65
 C -9.73 14.04 .65
-R -24.82 -14.26 cafe Pantry|
+R -24.82 -14.26 cafe D Block Pantry|
 R -20.37 -15.23 seating Discussion Space|
 R -25.93 -8.29 utility Service room|
 R -22.59 -5.23 toilet Ladies Toilet|
-R -27.04 4.21 meeting Conference Room|
+R -27.04 4.21 meeting D Block Conference Room|
 R -27.32 8.79 toilet Gents Toilet|
 R -24.26 6.99 toilet Accessible Toilet|
 R -27.04 10.74 lift Lift|
 R -24.82 10.74 lift Lift|
-R -25.93 12.82 entrance Lobby|
+R -25.93 12.82 entrance D Block Lobby|
 R -16.76 -12.87 office Faculty Cabin 1|412
 R -12.73 -12.87 office Faculty Cabin 2|411
 R -8.98 -12.87 office Faculty Cabin 3|410
@@ -1322,7 +1322,7 @@ R -5.93 -12.87 office Faculty Cabin 4|409
 R -2.32 -12.87 office Faculty Cabin 5|408
 R -2.04 1.16 lab HVI Lab|407
 R -21.21 18.1 office Faculty Cabin 10|401
-R -16.76 13.93 meeting Conference Room|402
+R -16.76 13.93 meeting D Block Conference Room|402
 R -12.73 17.82 office Faculty Cabin 9|403
 R -9.26 17.82 office Faculty Cabin 8|404
 R -5.93 13.93 office Faculty Cabin 7|405
@@ -1434,7 +1434,7 @@ C -9.84 4.82 .65
 C -19 9.4 .65
 C -9.84 9.4 .65
 C -19 13.98 .65
-R -24.84 -14.21 cafe Pantry|
+R -24.84 -14.21 cafe D Block Pantry|
 R -25.95 -8.24 utility Service room|
 R -22.48 -8.79 utility Service room|
 R -22.61 -5.18 toilet Ladies Toilet|
@@ -1442,7 +1442,7 @@ R -27.34 8.71 toilet Gents Toilet|
 R -24.14 6.9 toilet Accessible Toilet|
 R -27 10.65 lift Lift|
 R -24.73 10.65 lift Lift|
-R -25.95 12.73 entrance Lobby|
+R -25.95 12.73 entrance D Block Lobby|
 R -16.5 -12.82 lab PhD Lab 1|
 R -12.61 -12.82 meeting Faculty Conference Room|
 R -9 -14.07 office Faculty Cabin 1|

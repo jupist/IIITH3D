@@ -6,12 +6,14 @@ from multiprocessing import Pool
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(HERE, "cache", "floors_tidy.json"); OUT = os.path.join(HERE, "..", "public", "data", "floors.json")
 S = .05; DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+# whose room it is says nothing about its furniture: "Library Work Room" is a work room
+OWNER = re.compile(r"^(power research center|library|director's( office)?|administrative office|outreach|product design|lecture hall|seminar hall|video conference) (?=cabin|front desk|work room|ac room|lobby|ante|conference|waiting|meeting|store|stage)")
 def kind(name, cat, area):
-    n = name.lower()
+    n = OWNER.sub("", name.lower())
     if cat == "lift" or cat == "atm": return cat
     if re.search(r"toilet|wash ?room|rest ?room", n): return "toilet"
     if re.search(r"stair|corridor|lobby|passage|foyer|void|shaft|duct|stage|green room|ante|vacant|open to|terrace|balcony|sit-out|court\b|courtyard|open space", n): return "none"
-    if cat == "lab" and re.search(r"\blab\b|workstations", n): return "open"   # "Building Control Lab" is no switch room
+    if cat == "lab" and re.search(r"\blab\b|workstations|research center", n): return "open"   # "Building Control Lab" is no switch room
     if re.search(r"data cent|server|network|(?<!i-)hub", n): return "rack"
     if re.search(r"ahu|ups|electric|panel|power|ac room|dg |battery|lt room|control", n): return "power"
     if re.search(r"store|storage|janitor|record|xerox|godown|service room", n) or cat == "utility": return "store"

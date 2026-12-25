@@ -64,7 +64,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Jagruti | The mascot banyan stands where the positions stored in 14 photographs agree; ring, slabs, board and tree shape follow the photographs |
 | Trees | Placed where the satellite image shows canopy, plus rows along the avenues. Individual positions and species are approximate |
 
-Basements are left out. Murals and posters are original designs, not copies of the real ones; the street's banners carry the real slogans in a design of my own. People named on the plans are left out: their rooms read "Faculty cabin" or "Staff cabin". Server, power, strong and security rooms carry generic labels.
+Basements are left out. Murals and posters are original designs, not copies of the real ones; the street's banners carry the real slogans in a design of my own. People named on the plans are left out: their rooms read "Faculty cabin" or "Staff cabin". Server, power, strong and security rooms carry generic labels. Where a plan only says "office", "cabin" or "conference room", the room is named after the lab or centre whose area it is drawn in ("SPCRC Conference Room"); lobbies and stores are named by block. Rooms the plans only number keep their number.
 
 ## How it is put together
 

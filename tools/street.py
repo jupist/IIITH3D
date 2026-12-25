@@ -34,7 +34,7 @@ N = [[round(c, 2) for c in g(u, v)] + [r, h, k] for u, v, r, h, k in new]; at = 
 bed = unary_union([B(-19.4, 3.9, 25.8, 32.4), B(-90, -61.8, 18, 34), B(-108.5, -94.6, 24, 35)])
 T = [t for t in w["trees"] if tuple(t[:2]) not in at and not hard.buffer(.35).contains(Point(t[:2])) and not any((t[0] - q[0]) ** 2 + (t[1] - q[1]) ** 2 < 2.2 ** 2 for q in N)]
 w["trees"] = T + N
-w["lamps"] = [l for l in w["lamps"] if not (-30 < inv(l)[0] < -15 and 30 < inv(l)[1] < 36)] ; l0 = list(w["lamps"][0]); p = g(-13, 33.1); w["lamps"].append([round(p[0], 2), round(p[1], 2)] + l0[2:])
+w["lamps"] = [l for l in w["lamps"] if not (-30 < inv(l)[0] < -12 and 30 < inv(l)[1] < 36)] ; l0 = list(w["lamps"][0]); p = g(-13, 33.1); w["lamps"].append([round(p[0], 2), round(p[1], 2)] + l0[2:])
 w["bench"] = [b for b in w["bench"] if not area.contains(Point(b[:2]))]
 # mapped footpaths that cross the raised court, its steps and the sculpture: passers-by would walk through them
 w["lines"] = [l for l in w["lines"] if not all(-44 < inv(p)[0] < -21 and 20 < inv(p)[1] < 39.6 for p in l["p"])]

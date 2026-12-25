@@ -60,7 +60,7 @@ R 38.2 -20.6 toilet Toilet|
 C -19.1 -7 .3 .3
 C -32.75 .45 .4 .4
 H -3.1 -36.45 -32
-R -34.5 -.8 entrance Seating|
+R -34.5 -.8 entrance Student Lounge Seating|
 R -34.5 2.2 room Student Lounge|
 H 4.15 -36.4 -32
 V -36.4 4.15 11.45 | 4.95/.95
@@ -90,7 +90,7 @@ H 15.45 9.1 12.1
 V 9.15 15.45 20.1 | 17.35/.85
 V 12.05 15.45 24
 R -1.8 19 entrance Entrance Hall|
-R -7.8 18.8 entrance Waiting|
+R -7.8 18.8 entrance Entrance Hall Waiting Area|
 R 10.8 18.6 room Room 101|101
 V 14.95 14.1 20.9
 P 14.95,20.9 16.1,22.25
@@ -158,7 +158,7 @@ H -6.85 32.2 39.8 | 38.2/1.4o
 H -3.1 32 36.85
 R 35 -8.7 utility Store Room|109
 R 34 -5 office University Engineer|107
-R 34.9 -.6 entrance Seating|
+R 34.9 -.6 entrance Student Lounge Seating|
 R 34.9 2.2 room Student Lounge|
 H 4 32.2 36.9
 H 7.75 32.2 36.85
@@ -183,7 +183,7 @@ V -21.75 -21.65 -13.75
 V -18 -21.65 -14.75
 V -14.3 -21.65 -14.75
 V -10.85 -21.65 -13.75
-R -37 -15.6 room Room 221-A|221-A
+R -37 -15.6 room Office and Conference Room|221-A
 R -30.8 -15.3 office Office|221-B
 R -27.6 -20.6 office Office|221-D
 R -28 -15.2 office Office|221-C
@@ -196,7 +196,7 @@ V -2.2 -21.65 -14.5 | -19.05/.8 -17.95/.8
 H -18.5 -2.2 -.1
 R -5.6 -19.2 office Chairman's Chamber|223
 R -1.1 -20.4 toilet Toilet|
-R -1.1 -17.4 office Office|224
+R -1.1 -17.4 office Chairman's Office|224
 V -.1 -21.65 -14.4
 V 3.7 -21.65 -14.4
 H -14.45 3.7 7.55 | 4.65/1
@@ -212,7 +212,7 @@ H -13.4 7.55 36.55 | 9.3/1.1 23.95/1.3 34.8/.95
 V 33.5 -21.65 -13.4 | -19/.9 -15.75/.9
 H -18.3 33.5 36.55
 H -15.1 33.5 36.55
-R 22.5 -18.6 lab Lab (2nd Year)|211
+R 22.5 -18.6 lab MSIT 2nd Year Lab|211
 R 35 -19.8 office Staff cabin|212-A
 R 35 -16.6 office Staff cabin|212-B
 R 35 -14.3 utility Service room|210
@@ -221,7 +221,7 @@ H -11.8 36.55 40.2 | 37.2/.9
 H -17.3 36.55 40.2 | 37.2/.85
 H -20.05 36.55 40.2 | 37.2/.8
 R 38.4 -13 office Director's Office|208
-R 38.4 -18.7 room Ante Room|
+R 38.4 -18.7 room Director's Ante Room|
 R 38 -20.8 toilet Toilet|
 V -36.3 -13.75 -7.4 | -11.7/.95
 H -11.05 -36.3 -32.8 | -33.7/.95
@@ -287,7 +287,7 @@ R -19 -8.6 toilet Ladies Toilet|
 R -18 -5 toilet Gents Toilet|
 R -19 -1.8 lab Studio Room 2|
 R -19 1.8 lab Studio Room 1|
-R -18 7.5 lab Lab|230
+R -18 7.5 lab MSIT Lab|230
 V -12.95 -10.95 10.95 | -10.15/.9 -.8/.9 5.4/.95
 H -10.95 -12.95 -7.1
 H -3.75 -12.95 -7.1 | -12.3/.85
@@ -297,8 +297,8 @@ H 4.4 -12.95 -7.1 | -10.85/.8 -9.45/.8
 H 6.35 -12.95 -7.1 | -10.85/.8 -9.45/.8
 V -10.15 6.35 10.9
 H 10.9 -12.95 -7.1
-R -12 -8 lab Lab|225-B
-R -12.1 -2.3 lab Lab|225-A
+R -12 -8 lab MSIT Lab|225-B
+R -12.1 -2.3 lab MSIT Lab|225-A
 R -11.6 2.2 office Staff cabin|226
 R -8.6 2.2 office Staff cabin|227
 R -8.6 8.5 office Staff cabin|228
@@ -311,8 +311,8 @@ H 10.95 5.95 11.8
 V 11.75 -10.9 10.95 | -6.3/.9 -1.75/.95 9.15/.95
 R 9 -8.8 toilet Ladies Toilet|
 R 9 -5.2 toilet Gents Toilet|
-R 10.8 1.5 classroom Classroom 1|213
-R 10.8 5 classroom Classroom 2|214
+R 10.8 1.5 classroom MSIT Classroom 1|213
+R 10.8 5 classroom MSIT Classroom 2|214
 H -10.8 14.85 22.1 | 15.5/.85 17.7/.85 20/.85
 V 14.85 -10.8 -7.2
 V 17.05 -10.8 -7.2
@@ -322,7 +322,7 @@ R 18.2 -8.8 office Staff cabin|211-B
 R 20.6 -9 office Staff cabin|211-A
 V 14.85 7.3 11
 H 10.95 14.85 22 | 15.55/.95
-R 15.6 8 meeting Conference Room|202
+R 15.6 8 meeting MSIT Conference Room|202
 H -10.7 32.8 36.45 | 33.7/.95
 V 36.45 -10.7 3.75 | -4.05/.95 -1.6/.9 .75/.9 2.95/.9
 H -7 32.2 36.45
@@ -352,17 +352,17 @@ V 31.5 13.65 21.8
 V 33 13.65 21.8 | 15.65/.85 18/.85 20.9/.85
 H 16.45 33 36.35
 H 19.15 33 36.35
-R 16 15.4 lab Lab 1|203-D
-R 20.4 17 lab Lab (1st Year)|203-C
-R 25 16 lab Lab (1st Year)|203-B
-R 29.2 16 lab Lab (1st Year)|203-A
+R 16 15.4 lab MSIT Lab 1|203-D
+R 20.4 17 lab MSIT 1st Year Lab|203-C
+R 25 16 lab MSIT 1st Year Lab|203-B
+R 29.2 16 lab MSIT 1st Year Lab|203-A
 R 34.8 15.2 office Staff cabin|204-A
 R 34.8 17.9 office Staff cabin|204-B
 R 34.8 20.6 office Staff cabin|204-C
 H 17.7 36.35 40 | 37.1/.85
 H 20.25 36.35 40 | 37.1/.8
 R 38.3 14.6 office Administrative Office|206
-R 38.3 19 room Ante Room|
+R 38.3 19 room Administrative Office Ante Room|
 R 38 21 toilet Toilet|
 """
 F2 = """
@@ -380,12 +380,12 @@ H -14.5 3.6 11 | 8.2/1
 V 11 -21.65 -13.55
 H -13.55 11 40.2 | 15.5/.95 22.6/1.05 30.25/1.05 37.65/1
 V 29.05 -21.65 -13.55
-R -28 -15.2 classroom Classroom|328
-R -23.4 -20.4 classroom Classroom|330
-R -5 -17.8 classroom Classroom|332
+R -28 -15.2 classroom Music Room|328
+R -23.4 -20.4 classroom Sculpture Room|330
+R -5 -17.8 classroom Painting Room|332
 R 7.2 -18.2 room Room 315|315
 R 20 -17.6 room Dance Hall|314
-R 33 -18.2 classroom Classroom|311
+R 33 -18.2 classroom Collage Room|311
 H -10.85 -36.4 -32.7
 V -36.4 -10.85 -7.2 | -10.1/.9
 H -7.2 -36.4 -32.2
@@ -462,9 +462,9 @@ V -19.95 13.6 21.65
 H 21.65 -36.35 -12.75 | -30.7/1.05 -24.4/1
 V -12.75 13.6 23.4
 P -10.25,13.6 -10.25,20.4
-R -37.2 15.6 meeting Meeting Room 1|323
-R -37.1 17.9 meeting Meeting Room 2|323
-R -37.1 21 meeting Meeting Room 3|323
+R -37.2 15.6 meeting Product Design Meeting Room 1|323
+R -37.1 17.9 meeting Product Design Meeting Room 2|323
+R -37.1 21 meeting Product Design Meeting Room 3|323
 R -28.4 17.5 lab Product Design Management Lab|322
 R -16.1 15.4 lab Language Lab|320
 R -11.5 16.6 utility Service room|
