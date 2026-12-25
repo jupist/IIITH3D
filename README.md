@@ -54,7 +54,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate. The rainbow lines on the spiral's drum are an original design in the spirit of its 2022 mural |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
 | Nilgiri's outside | After photographs: stone plinth, pointed verandah arches, open corner balconies and deep lettered porches. NILGIRI 1 is the end towards Vindhya and NILGIRI 3 the end towards the basketball court. Sizes are judged by eye |
-| Dining hall, painted walls, signpost | Entrance, gate, signpost and walls follow photographs taken on the road between the football ground and the New Academic Block. The paintings are original designs, and the steel sheeting that stood there during construction is left out |
+| Dining hall, painted walls, signpost | Entrance, gate, signpost and walls follow photographs taken on the road between the football ground and the New Academic Block. The paintings on the walls by Kadamba, the New Academic Block and Parijaat show the same subjects in the same order as the photographs, redrawn from scratch; walls the photographs do not show carry original designs. The steel sheeting that stood there during construction is left out |
 | Canteens | Vindhya canteen follows a photograph: a long open shed facing away from Vindhya. Its menu is made up. No photographs were found of the Juice, Chaat, BSB and David's canteens, so those are plain kiosks at their mapped places |
 | Hostel fronts | Palash's courtyards, Bakul, Kadamba and Parijat follow photographs and satellite imagery; exact window counts and the roof pavilions' sizes are estimates |
 | Black gate at Parijaat Nivas | On the lane beside Kadamba, just before it bends right; the gate's design is approximate |
@@ -93,6 +93,7 @@ Basements are left out. Murals and posters are original designs, not copies of t
 | `src/post.js`, `src/indoor.js`, `src/textures.js` | rendering, indoor light, materials |
 | `src/ui.js`, `src/audio.js` | interface and generated sound |
 | `tools/walktest.js` | walks every entrance and staircase automatically |
+| `tools/tour_shots.js` | renders eye-level frames of every room and path for a walkthrough on contact sheets (dev server only) |
 | `tools/audit.js` | checks for blocked paths, doors and rooms, and renders review views (dev server only) |
 
 See [CREDITS.md](CREDITS.md) for sources and licences.
@@ -105,6 +106,8 @@ The files in `public/data` are ready to use. Rebuilding them needs source drawin
 2. `tools/build_hostel.py` gives Palash Nivas its doorways, stairs, windows and room furniture
 3. `tools/furnish.py` furnishes the other three buildings
 4. `tools/navjeevan.py` widens the ring path in the OBH circle and clears room for the banyan
+5. `tools/jagruti.py`, `tools/street.py` and `tools/west.py` lay out the ground there, `tools/door_rooms.py` works out which rooms each door joins
+6. `tools/crowns.py` keeps tree crowns out of buildings and parked two-wheelers off paths
 
 ## Checks
 

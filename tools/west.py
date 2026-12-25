@@ -32,6 +32,9 @@ if not w.get("west"):
     for k in ("trees", "lamps", "bench", "cars", "bikes"):
         m = [q for q in w[k] if not clear.contains(Point(q[:2]))]; n[k] = len(w[k]) - len(m); w[k] = m
     w["west"] = 1; print("west: cleared", n)
+# Parijat's wall is painted along the road only
+q = next((q for q in w["bar"] if q["k"] == "wall" and R(q["p"][0]) == [-131.06, 172.33]), None)
+if q and len(q["p"]) > 3: w["bar"].append(dict(q, p=q["p"][2:])); q["p"] = q["p"][:3]; q["m"] = -1
 # the two hostel name boards stand clear of trees
 w["trees"] = [t for t in w["trees"] if min((t[0] - x) ** 2 + (t[1] - y) ** 2 for x, y in ((-111.1, 187.1), (-169.1, 120.2))) > 2.6 ** 2]
 for b in w["b"]:

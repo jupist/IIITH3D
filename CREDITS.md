@@ -91,6 +91,8 @@ These 167 Wikimedia Commons photographs were looked at to get façades, colours 
 | [IIIT hyderabad Bakul nivas 2](https://commons.wikimedia.org/wiki/File:IIIT_hyderabad_Bakul_nivas_2.jpg) | .edu.edits | CC BY-SA 4.0 |
 | [IIIT hyderabad Bakul Nivas 3](https://commons.wikimedia.org/wiki/File:IIIT_hyderabad_Bakul_Nivas_3.jpg) | .edu.edits | CC BY-SA 4.0 |
 | [IIIT Hyderabad Bakul Nivas](https://commons.wikimedia.org/wiki/File:IIIT_Hyderabad_Bakul_Nivas.jpg) | .edu.edits | CC BY-SA 4.0 |
+| [IIIT Hyderabad - Art 2](https://commons.wikimedia.org/wiki/File:IIIT_Hyderabad_-_Art_2.jpg) | .edu.edits | CC BY-SA 4.0 |
+| [IIIT Hyderabad - Art 3](https://commons.wikimedia.org/wiki/File:IIIT_Hyderabad_-_Art_3.jpg) | .edu.edits | CC BY-SA 4.0 |
 | [IIIT Hyderabad campus in Hyderabad 01](https://commons.wikimedia.org/wiki/File:IIIT_Hyderabad_campus_in_Hyderabad_01.jpg) | Pinakpani | CC BY 4.0 |
 | [IIIT Hyderabad campus in Hyderabad 02](https://commons.wikimedia.org/wiki/File:IIIT_Hyderabad_campus_in_Hyderabad_02.jpg) | Pinakpani | CC BY 4.0 |
 | [IIIT Hyderabad campus in Hyderabad 03](https://commons.wikimedia.org/wiki/File:IIIT_Hyderabad_campus_in_Hyderabad_03.jpg) | Pinakpani | CC BY 4.0 |

@@ -16,7 +16,7 @@ def kind(name, cat, area):
     if cat == "lab" and re.search(r"\blab\b|workstations|research center", n): return "open"   # "Building Control Lab" is no switch room
     if re.search(r"data cent|server|network|(?<!i-)hub", n): return "rack"
     if re.search(r"ahu|ups|electric|panel|power|ac room|dg |battery|lt room|control", n): return "power"
-    if re.search(r"store|storage|janitor|record|xerox|godown|service room", n) or cat == "utility": return "store"
+    if re.search(r"store|storage|janitor|record(?!ing)|xerox|godown|service room", n) or cat == "utility": return "store"
     if re.search(r"cabin|office|admin|director|dean|registrar|manager|secretary|accounts", n): return "office" if area < 34 else "open"
     if "seating" in n: return "seat"
     if re.search(r"pantry|kitchen", n): return "pantry"
@@ -30,6 +30,8 @@ def kind(name, cat, area):
     if cat == "food": return "pantry"
     if cat == "library": return "library"
     return "office" if area < 13 and cat != "lab" else "open"
+SOFT = {"basin", "counter"}   # rather not under a window: they carry a mirror or wall cabinets
+TALL = {"cupboard", "store", "rack", "books", "fridge", "epanel"}
 def floor(a):
     key, f, stairs, entries = a; P = np.array([p for q in f["slab"] for p in q[0]]); o = P.min(0) - 1; sz = np.ceil((P.max(0) + 1 - o) / S).astype(int); shape = (sz[1], sz[0]); px = lambda u, v: (int(round((u - o[0]) / S)), int(round((v - o[1]) / S)))
     def fill(polys):
@@ -48,7 +50,7 @@ def floor(a):
         for r in q:
             for a_, b_ in zip(r, r[1:] + r[:1]):
                 if not railed((np.array(a_) + b_) / 2): cv2.line(edge, px(*a_), px(*b_), 1, int(round(.7 / S)))
-    bare = solid.copy(); wall |= edge.astype(bool) & slab; solid |= wall   # bare: without the outer walls' thickness, which does not stop a walker
+    outer = edge.astype(bool) | ~slab; bare = solid.copy(); wall |= edge.astype(bool) & slab; solid |= wall   # bare: without the outer walls' thickness, which does not stop a walker
     dr = [rect(d[0], d[1], *((d[2] + .3, max(d[3], .2)) if d[4] == "u" else (max(d[3], .2), d[2] + .3))) for d in f["doors"]]; shut = E(dr)
     # keep doorways, stairs and building entrances clear
     keep = E([rect(d[0], d[1], *((d[2] + .15, 2.3) if d[4] == "u" else (2.3, d[2] + .15))) for d in f["doors"]] + [rect((q[0] + q[2]) / 2, (q[1] + q[3]) / 2, abs(q[2] - q[0]) + 2.6, abs(q[3] - q[1]) + 2.6) for q in stairs] + [rect(e[0], e[1], 4.4, 4.4) for e in entries])
@@ -66,10 +68,10 @@ def floor(a):
     def is_free(m, u, v, w, d): x0, y0 = px(u - w / 2, v - d / 2); x1, y1 = px(u + w / 2, v + d / 2); return x0 >= 0 and y0 >= 0 and x1 < shape[1] and y1 < shape[0] and bool((m[y0:y1, x0:x1] & ~taken[y0:y1, x0:x1]).all())
     class Room:
         def __init__(s, mask, g):
-            ys, xs = np.nonzero(mask); s.g = g; s.y0, s.x0 = max(0, ys.min() - 8), max(0, xs.min() - 8); s.sl = (slice(s.y0, ys.max() + 9), slice(s.x0, xs.max() + 9)); s.m = mask[s.sl]; s.ok = s.m & tight[s.sl]; s.nodoor = ~keep[s.sl]; s.wall = wall[s.sl]; s.items = 0; s.IW = I(s.wall); s.area = s.m.sum() * S * S; s.lo = (o[0] + xs.min() * S, o[1] + ys.min() * S); s.hi = (o[0] + xs.max() * S, o[1] + ys.max() * S); s.c = ((s.lo[0] + s.hi[0]) / 2, (s.lo[1] + s.hi[1]) / 2); s.big = max(1, len(xs))
+            ys, xs = np.nonzero(mask); s.g = g; s.y0, s.x0 = max(0, ys.min() - 8), max(0, xs.min() - 8); s.sl = (slice(s.y0, ys.max() + 9), slice(s.x0, xs.max() + 9)); s.m = mask[s.sl]; s.ok = s.m & tight[s.sl]; s.nodoor = ~keep[s.sl]; s.wall = wall[s.sl]; s.items = 0; s.IW = I(s.wall); s.IO = I(outer[s.sl]); s.area = s.m.sum() * S * S; s.lo = (o[0] + xs.min() * S, o[1] + ys.min() * S); s.hi = (o[0] + xs.max() * S, o[1] + ys.max() * S); s.c = ((s.lo[0] + s.hi[0]) / 2, (s.lo[1] + s.hi[1]) / 2); s.big = max(1, len(xs))
         # put a set of furniture against a wall. parts: (kind, sideways, out from the wall to its reference point, turned round, size sideways, size out)
         def wall_set(s, parts, w, d, near=None, front=.0, back=.8, limit=1, spread=0):
-            done = 0; last = near
+            done = 0; last = near; tall = any(p[0] in TALL or p[0] in SOFT for p in parts); soft = any(p[0] in SOFT for p in parts)   # tall things keep off the outer walls, where the windows are
             for _ in range(limit):
                 A = s.ok & s.nodoor & ~taken[s.sl]; IA = I(A); best = None; W, D, B = round(w / S), round((d + front) / S), 3
                 for q, (fu, fv) in enumerate(DIRS):
@@ -86,10 +88,11 @@ def floor(a):
                     if not len(Y): continue
                     cu, cv = o[0] + (s.x0 + X + wd / 2) * S, o[1] + (s.y0 + Y + h / 2) * S; sc = np.zeros(len(Y)) if last is None else np.hypot(cu - last[0], cv - last[1]) * (-1 if spread else 1)
                     if last is None: sc = -np.hypot(cu - s.c[0], cv - s.c[1])
+                    if tall: y0, y1, x0, x1 = (z[g2] for z in (y0, y1, x0, x1)); at_win = (s.IO[y1, x1] - s.IO[y0, x1] - s.IO[y1, x0] + s.IO[y0, x0]) >= .4 * W * B; sc = sc + 40 * at_win
                     j = int(np.argmin(sc))
-                    if best is None or sc[j] < best[0]: best = (sc[j], cu[j], cv[j], fu, fv)
-                if best is None: break
-                _, cu, cv, fu, fv = best; bu, bv = cu - fu * (d + front) / 2, cv - fv * (d + front) / 2; su, sv = -fv, fu; T = []
+                    if best is None or sc[j] < best[0]: best = (sc[j], cu[j], cv[j], fu, fv, bool(tall and at_win[j]))
+                if best is None or best[5] and not soft and (done or s.items): break
+                _, cu, cv, fu, fv, _w = best; bu, bv = cu - fu * (d + front) / 2, cv - fv * (d + front) / 2; su, sv = -fv, fu; T = []
                 for k, a_, b_, turn, *z in parts: T.append([k, bu + su * a_ + fu * b_, bv + sv * a_ + fv * b_, math.atan2(-fv, -fu) if turn else math.atan2(fv, fu), *(z or [1, 1])])
                 s.add(T); m_ = (bu + fu * d / 2, bv + fv * d / 2); paint(m_[0], m_[1], *((w, d) if fv else (d, w))); s.nodoor &= True; done += 1; last = (cu, cv)
                 # floor in front stays open
@@ -171,7 +174,7 @@ def floor(a):
         elif k == "meeting":
             if not tin:
                 for ln, wd in ((4.2, 1.3), (3.4, 1.2), (2.6, 1.1), (1.8, 1.0), (1.2, .9)):
-                    nS = max(1, int(ln / .72)); parts = [("mtable", 0, 0, 0, ln, wd)] + [("chair", (j - (nS - 1) / 2) * ln / nS, e * (wd / 2 + .3), 0 if e < 0 else math.pi) for j in range(nS) for e in (-1, 1)] + ([("chair", e * (ln / 2 + .3), 0, math.pi / 2 if e > 0 else -math.pi / 2) for e in (-1, 1)] if ln > 2 else [])
+                    nS = max(1, int(ln / .72)); parts = [("mtable", 0, 0, 0, ln, wd)] + [("chair", (j - (nS - 1) / 2) * ln / nS, e * (wd / 2 + .3), 0 if e < 0 else math.pi) for j in range(nS) for e in (-1, 1)] + ([("chair", e * (ln / 2 + .3), 0, -math.pi / 2 if e > 0 else math.pi / 2) for e in (-1, 1)] if ln > 2 else [])
                     if R.free_set(parts, ln + (1.4 if ln > 2 else .2), wd + 1.5): break
             R.wall_set([("cupboard", 0, 0, 0)], .95, .47, front=.6)
             if A > 14: R.wall_set([("pot", 0, .25, 0)], .5, .5)
@@ -180,7 +183,7 @@ def floor(a):
             if gents and A > 7: R.wall_set([("urinal", 0, 0, 0)], .75, .42, front=.65, limit=min(5, int(A / 5)))
         elif k in ("pantry", "cafe"):
             R.wall_set([("counter", 0, 0, 0)], 1.2, .62, front=.7, limit=2 if A < 14 else 4); R.wall_set([("fridge", 0, 0, 0)], .7, .68, front=.6); R.wall_set([("cooler", 0, 0, 0)], .48, .5, front=.6)
-            if A > 12 and not tin: R.free_set([("rtable", 0, 0, 0)] + [("chair", math.sin(t) * .72, -math.cos(t) * .72, t) for t in (0, math.pi / 2, math.pi, -math.pi / 2)], 2.1, 2.1, limit=min(14, int(A / 9)))
+            if A > 12 and not tin: R.free_set([("rtable", 0, 0, 0)] + [("chair", math.sin(t) * .72, -math.cos(t) * .72, -t) for t in (0, math.pi / 2, math.pi, -math.pi / 2)], 2.1, 2.1, limit=min(14, int(A / 9)))
         elif k == "library":
             if not f["shelves"]: R.free_set([("books", (j - 1.5) * 1.0, e * .0, 0 if e > 0 else math.pi) for j in range(4) for e in (-1, 1)], 5.4, 1.9, limit=int(A / 24)); R.wall_set([("books", 0, 0, 0)], 1.0, .36, front=.8, limit=int(A / 9))
             if not tin: R.free_set([("mtable", 0, 0, 0, 2.2, 1.0)] + [("chair", (j - 1) * .7, e * .8, 0 if e < 0 else math.pi) for j in range(3) for e in (-1, 1)], 2.8, 2.6, limit=int(A / 26))
@@ -188,7 +191,7 @@ def floor(a):
             R.free_set([("reception", 0, 0, 0), ("chair", 0, -.62, 0)], 2.9, 2.2, near=near, dirs=(0, 1, 2, 3)); R.wall_set([("sofa", 0, 0, 0)], 1.8, .85, near=near, front=.8, limit=2); R.wall_set([("pot", 0, .25, 0)], .5, .5, near=near, limit=2)
         elif k == "seat":
             R.wall_set([("sofa", 0, 0, 0)], 1.8, .85, near=near, front=.9, limit=2 if A < 40 else 4); R.wall_set([("pot", 0, .25, 0)], .5, .5, near=near, limit=2)
-            if A > 14: R.free_set([("rtable", 0, 0, 0)] + [("chair", math.sin(t) * .72, -math.cos(t) * .72, t) for t in (0, math.pi / 2, math.pi, -math.pi / 2)], 2.1, 2.1, limit=min(4, int(A / 16)))
+            if A > 14: R.free_set([("rtable", 0, 0, 0)] + [("chair", math.sin(t) * .72, -math.cos(t) * .72, -t) for t in (0, math.pi / 2, math.pi, -math.pi / 2)], 2.1, 2.1, limit=min(4, int(A / 16)))
         elif k == "rack":
             R.free_set([("rack", (j - 1) * .62, 0, 0) for j in range(3)], 2.6, 2.4, limit=max(1, int(A / 11))); R.wall_set([("epanel", 0, 0, 0)], .85, .32, front=.7)
         elif k == "power": R.wall_set([("epanel", 0, 0, 0)], .84, .32, front=.8, limit=max(2, min(6, int(A / 4))))
@@ -291,6 +294,40 @@ def floor(a):
     for g in groups:
         for T in groups[g]: fit += T
     f["chairs"] = chairs + [[t[1], t[2], t[3], 0] for t in fit if t[0] == "chair"]; f["chairs"] = [[round(c[0], 2), round(c[1], 2), round(c[2], 2), c[3]] for c in f["chairs"]]; f["fit"] = [[t[0], round(t[1], 2), round(t[2], 2), round(t[3], 3)] + ([] if t[4] == t[5] == 1 else [round(t[4], 3), round(t[5], 3)]) for t in fit if t[0] != "chair"]
+    for t in f["fit"]:
+        if t[0] in SOFT:
+            y, x = px(t[1] - math.cos(t[3]) * .12, t[2] - math.sin(t[3]) * .12)[::-1]
+            if 0 <= y < shape[0] and 0 <= x < shape[1] and outer[y, x]: t[0] += "w"
+    # a board on the wall a class faces, before the windows only where nothing else is free (as CR-1's is drawn)
+    doors_ = np.zeros(shape, bool)
+    for d in f["doors"]: q = rect(d[0], d[1], *((d[2] + .5, 1.2) if d[4] == "u" else (1.2, d[2] + .5))); doors_ |= E([q])
+    tallm = np.zeros(shape, bool)
+    for t in f["fit"]:
+        if t[0] in TALL: tallm |= E([rot(t[1] + math.cos(t[3]) * .3, t[2] + math.sin(t[3]) * .3, 1.1, .7, math.degrees(t[3]) - 90)])
+    for c, idx in owner.items():
+        r = f["rooms"][idx[0]]
+        if kind(r[0], r[4], area[c]) != "class" or "uditorium" in r[0]: continue
+        H_ = [q for q in f["chairs"] if (lambda p: 0 <= p[0] < shape[1] and 0 <= p[1] < shape[0] and lab[p[1], p[0]] == c)(px(q[0], q[1]))]
+        if len(H_) < 8: continue
+        n4 = [sum(math.cos(q[2] - g * math.pi / 2) > .8 for q in H_) for g in range(4)]; g = int(np.argmax(n4))
+        if n4[g] < .6 * len(H_): stat["no front"] = stat.get("no front", 0) + 1; continue
+        fu, fv = DIRS[g]; su, sv = -fv, fu; cu, cv = np.mean([q[0] for q in H_]), np.mean([q[1] for q in H_]); hit = None
+        for off, wd, ow in [(o_, z_, w0) for z_, w0 in ((1, 0), (.62, 0), (1, 1)) for o_ in (0, .5, -.5, 1, -1, 1.5, -1.5, 2, -2, 2.6, -2.6, 3.2, -3.2)]:
+            D_ = []
+            for e in (-1.25 * wd, -.6 * wd, 0, .6 * wd, 1.25 * wd):
+                a0, b0 = cu + su * (off + e), cv + sv * (off + e); z = 0; dd = None
+                while z < 14:
+                    p = px(a0 + fu * z, b0 + fv * z)
+                    if not (0 <= p[0] < shape[1] and 0 <= p[1] < shape[0]): break
+                    if wall[p[1], p[0]] or outer[p[1], p[0]]: dd = z; w_ = bool(outer[px(a0 + fu * (z + .1), b0 + fv * (z + .1))[1], px(a0 + fu * (z + .1), b0 + fv * (z + .1))[0]]); break
+                    z += S
+                if dd is None: break
+                m_ = px(a0 + fu * (dd - .2), b0 + fv * (dd - .2))
+                if w_ and not ow or doors_[m_[1], m_[0]] or tallm[m_[1], m_[0]]: dd = None; break
+                D_.append(dd)
+            if len(D_) == 5 and max(D_) - min(D_) < .12: hit = (cu + su * off + fu * (min(D_) - .01), cv + sv * off + fv * (min(D_) - .01), wd); break
+        if hit: f["fit"].append(["board", round(hit[0], 2), round(hit[1], 2), round(math.atan2(-fv, -fu), 3)] + ([wd, 1] if wd < 1 else [])); note("board", r)
+        else: note("board: no wall free", r); print("  no board:", key, r[:4])
     return key, f, stat, cut
 if __name__ == "__main__":
     D = json.load(open(SRC)); jobs = []; only = sys.argv[1:]

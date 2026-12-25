@@ -47,7 +47,7 @@ export function makeMaterials(prog) {
   // -- floors
   { const a = fbm(S, 6, 7, 91, .6), g = (x, y) => (x % 256 < 2 || y % 256 < 2) ? 0 : 1; M.floor = std({ map: tex(paint(S, (i, x, y) => { const m = g(x, y), t = ((x >> 8) * 3 + (y >> 8) * 5) % 4 * 4, v = (m ? 122 : 78) + (a[i] - .5) * 30 + t; return [v - 3, v + 2, v]; }), { sx: 1 / 1.2, sy: 1 / 1.2 }), roughness: .26, metalness: .02, envMapIntensity: .55 });
     M.tile = std({ map: tex(paint(S, (i, x, y) => { const m = g(x, y), v = (m ? 206 : 160) + (a[i] - .5) * 22; return [v, v - 6, v - 18]; }), { sx: 1 / 1.2, sy: 1 / 1.2 }), roughness: .3, envMapIntensity: .55 }); }
-  { const a = fbm(S, 5, 6, 41, .6); M.roof = std({ map: tex(paint(S, i => { const v = 176 + (a[i] - .5) * 120; return [v, v - 3, v - 10]; }), { sx: .12, sy: .12 }), roughness: .97 }); }
+  { const a = fbm(S, 5, 6, 41, .6); M.roof = std({ shadowSide: THREE.DoubleSide, map: tex(paint(S, i => { const v = 176 + (a[i] - .5) * 120; return [v, v - 3, v - 10]; }), { sx: .12, sy: .12 }), roughness: .97 }); }
   // -- wood, metal, paint, fabric
   { const a = fbm(S, 4, 6, 51), st = fbm(S, 128, 2, 13); M.wood = std({ map: tex(paint(S, (i, x, y) => { const v = .75 + (st[x + ((a[i] * 6) | 0) * S] - .5) * .26 + (a[i] - .5) * .3; return [186 * v, 142 * v, 96 * v]; }), { sx: .9, sy: .9 }), roughness: .6, envMapIntensity: .6 }); }
   M.metal = std({ roughness: .42, metalness: .65 }); M.paint = std({ roughness: .55, metalness: .05 }); M.matte = std({ roughness: .95 }); M.car = std({ roughness: .25, metalness: .35, envMapIntensity: 1.2 }); M.fabric = std({ roughness: .95, side: THREE.DoubleSide });
