@@ -39,7 +39,7 @@ npx vercel build --prod && npx vercel deploy --prebuilt --prod
 | P | save a photo |
 | N, U | sound, hide the interface |
 
-Touch and gamepad controls are also there. Detail (Low, Medium, High) is under Settings.
+On a phone, the left thumb walks and the view turns with it; drag on the right to look around (Settings can switch the turning off). Gamepad controls are also there. Detail (Low, Medium, High) is under Settings.
 
 ## What is accurate and what is not
 
@@ -49,7 +49,8 @@ Touch and gamepad controls are also there. Detail (Low, Medium, High) is under S
 | Interiors of Himalaya, Vindhya, Nilgiri | CAD floor plans: walls, doors, stairs, columns, room names, and the tables and chairs they draw. The remaining furniture (desks, cupboards, toilets, pantries, racks, sofas) is chosen from each room's label and is not a record of what is really there |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
-| Black gate at Parijaat Nivas | Position is a guess: the lane opening between the two walls |
+| Black gate at Parijaat Nivas | Position is a guess: across the side lane between Kadamba and Parijaat, where it leaves the main road |
+| Navjeevan | The banyan and its ring path are in the mapped spot; the tree's shape is modelled without a photo, and the ring is drawn wider than on the map so it clears the trunk |
 | Every other building | Exterior only |
 | Façades with published photographs | Modelled by eye from about 170 photos |
 | New Academic Block | Outline is real, the look is a guess |
@@ -91,7 +92,8 @@ The files in `public/data` are ready to use. Rebuilding them needs source drawin
 1. `tools/tidy_world.py` clears doorways and paths
 2. `tools/build_hostel.py` gives Palash Nivas its doorways, stairs, windows and room furniture
 3. `tools/furnish.py` furnishes the other three buildings
+4. `tools/navjeevan.py` widens the ring path in the OBH circle and clears room for the banyan
 
 ## Checks
 
-With the dev server running, these load from the browser console: `tools/walktest.js` (entrances and stairs), `tools/hostel_test.js`, `tools/round_test.js` (round stairs, footbridge, C4 porch, Parijaat gate) and `tools/audit.js` (every searchable room, blocked paths).
+With the dev server running, these load from the browser console: `tools/walktest.js` (entrances and stairs), `tools/hostel_test.js`, `tools/round_test.js` (round stairs, footbridge, C4 porch, Parijaat gate) `tools/touch_test.js` (phone walking stick) and `tools/audit.js` (every searchable room, blocked paths).
