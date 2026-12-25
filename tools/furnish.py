@@ -10,11 +10,12 @@ def kind(name, cat, area):
     n = name.lower()
     if cat == "lift" or cat == "atm": return cat
     if re.search(r"toilet|wash ?room|rest ?room", n): return "toilet"
-    if re.search(r"stair|corridor|lobby|passage|foyer|void|shaft|duct|stage|green room|ante|vacant|open to|terrace|balcony|courtyard", n): return "none"
-    if re.search(r"data cent|server|network|hub", n): return "rack"
+    if re.search(r"stair|corridor|lobby|passage|foyer|void|shaft|duct|stage|green room|ante|vacant|open to|terrace|balcony|court\b|courtyard|open space", n): return "none"
+    if re.search(r"data cent|server|network|(?<!i-)hub", n): return "rack"
     if re.search(r"ahu|ups|electric|panel|power|ac room|dg |battery|lt room|control", n): return "power"
     if re.search(r"store|storage|janitor|record|xerox|godown|service room", n) or cat == "utility": return "store"
     if re.search(r"cabin|office|admin|director|dean|registrar|manager|secretary|accounts", n): return "office" if area < 34 else "open"
+    if "seating" in n: return "seat"
     if re.search(r"pantry|kitchen", n): return "pantry"
     if re.search(r"cafe|canteen|dining|lounge", n): return "cafe"
     if re.search(r"librar|reading", n): return "library"
@@ -101,9 +102,16 @@ def floor(a):
             return done
         def add(s, T): groups.setdefault(s.g, []).append(T); s.items += 1
     aisle = []
+    # sets traced from the drawing (tools/vindhya_plan.py); a room listed in full gets nothing else
+    full = {int(lab[iy[y, x], ix[y, x]]) for x, y in (px(*q) for q in f.pop("full", []))}; inroom = lambda q: (lambda p: 0 <= p[0] < shape[1] and 0 <= p[1] < shape[0] and int(lab[iy[p[1], p[0]], ix[p[1], p[0]]]) in full)(px(q[0], q[1]))
+    if full: f["chairs"] = [c for c in f["chairs"] if not inroom(c)]; f["tables"] = [t for t in f["tables"] if not inroom(t)]; C0 = np.array([c[:2] for c in f["chairs"]]) if f["chairs"] else np.zeros((0, 2)); used = np.zeros(len(f["chairs"]), bool)
+    for q, T in enumerate(f.pop("fixed", [])):
+        groups.setdefault(-100000 - q, []).append([list(t) for t in T])
+        for t in T: paint(t[1], t[2], .8, .8)
     def note(k, r): stat[k] = stat.get(k, 0) + 1
     DESK = [("work", 0, .36, 1), ("chair", 0, 1.0, 1)]
     def furnish(m, k, r, gi, gents, single):
+        if full and int(np.bincount(lab[m]).argmax()) in full: return
         R = Room(m, gi); A = R.area; inside = [i for i in range(len(C0)) if not used[i] and (lambda p: 0 <= p[0] < shape[1] and 0 <= p[1] < shape[0] and m[p[1], p[0]])(px(*C0[i]))]; tin = [t for t in f["tables"] if (lambda p: 0 <= p[0] < shape[1] and 0 <= p[1] < shape[0] and m[p[1], p[0]])(px(t[0], t[1]))]; note(k, r)
         # chairs the plans draw: keep the ones at a table, give the others a desk where one fits
         kept = 0; near_t = lambda c: min(((max(abs(c[0] - t[0]) - (t[2] if t[4] % 180 == 0 else t[3]) / 2, abs(c[1] - t[1]) - (t[3] if t[4] % 180 == 0 else t[2]) / 2), t) for t in tin), key=lambda q: q[0], default=(9, None))
@@ -168,6 +176,9 @@ def floor(a):
             if not tin: R.free_set([("mtable", 0, 0, 0, 2.2, 1.0)] + [("chair", (j - 1) * .7, e * .8, 0 if e < 0 else math.pi) for j in range(3) for e in (-1, 1)], 2.8, 2.6, limit=int(A / 26))
         elif k == "reception":
             R.free_set([("reception", 0, 0, 0), ("chair", 0, -.62, 0)], 2.9, 2.2, near=near, dirs=(0, 1, 2, 3)); R.wall_set([("sofa", 0, 0, 0)], 1.8, .85, near=near, front=.8, limit=2); R.wall_set([("pot", 0, .25, 0)], .5, .5, near=near, limit=2)
+        elif k == "seat":
+            R.wall_set([("sofa", 0, 0, 0)], 1.8, .85, near=near, front=.9, limit=2 if A < 40 else 4); R.wall_set([("pot", 0, .25, 0)], .5, .5, near=near, limit=2)
+            if A > 14: R.free_set([("rtable", 0, 0, 0)] + [("chair", math.sin(t) * .72, -math.cos(t) * .72, t) for t in (0, math.pi / 2, math.pi, -math.pi / 2)], 2.1, 2.1, limit=min(4, int(A / 16)))
         elif k == "rack":
             R.free_set([("rack", (j - 1) * .62, 0, 0) for j in range(3)], 2.6, 2.4, limit=max(1, int(A / 11))); R.wall_set([("epanel", 0, 0, 0)], .85, .32, front=.7)
         elif k == "power": R.wall_set([("epanel", 0, 0, 0)], .84, .32, front=.8, limit=max(2, min(6, int(A / 4))))
@@ -221,6 +232,7 @@ def floor(a):
     # corridors and halls: a few benches, coolers and plants along the walls
     big = [c for c in range(1, n + 1) if area[c] > 45 and passage(area[c], wide[c]) or area[c] > 60 and (c in owner and any(lab_m is not None and lab_m[0][lab == c].any() for lab_m in halls))]
     for c in big:
+        if c in full: continue
         R = Room(lab == c, -c); hall = area[c]
         for kd, w, d, cnt in (("cooler", .5, .5, hall / 260), ("sofa", 1.8, .85, hall / 130), ("pot", .5, .5, hall / 90)):
             for j in range(int(min(14, cnt)) + 1): 
@@ -238,15 +250,26 @@ def floor(a):
     disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)); base = slab & ~solid & ~busy; cut = 0
     def reach(block): L2, _ = nd.label(cv2.erode((base & ~block).astype(np.uint8), disc)); return L2
     before = reach(np.zeros(shape, bool)); main = np.bincount(before.ravel()); main[0] = 0; M = before == main.argmax()
+    # rooms traced in full keep every set as drawn: there the label moves to open floor instead
+    drawn = np.isin(lab[iy, ix], list(full)) if full else np.zeros(shape, bool)
+    if full:
+        now0 = lz = reach(E([b for g in groups if g <= -100000 for T in groups[g] for t in T for b in body(t)])); cc = np.bincount(now0[M].ravel()); cc[0] = 0; now0 = now0 == cc.argmax(); room_ = cv2.filter2D(now0.astype(np.float32), -1, np.ones((53, 53), np.float32), borderType=cv2.BORDER_CONSTANT) * S * S
+        Lz, nz = nd.label(drawn & M & ~now0 & (lz > 0)); az = np.bincount(Lz.ravel()) * S * S
+        for z in range(1, nz + 1):
+            if az[z] > 1.5: ys, xs = np.nonzero(Lz == z); print("  cut off by traced furniture", key, round(az[z], 1), "m2 near", round(o[0] + xs.mean() * S, 1), round(o[1] + ys.mean() * S, 1))
+        for q in f["rooms"]:
+            p = px(q[2], q[3])
+            if not drawn[p[1], p[0]] or room_[p[1], p[0]] > 1.9 and now0[p[1], p[0]]: continue
+            ys, xs = np.nonzero(now0 & (lab[iy, ix] == lab[iy[p[1], p[0]], ix[p[1], p[0]]]) & (room_ > 1.9)); z = ((xs - p[0]) ** 2 + (ys - p[1]) ** 2).argmin(); q[2], q[3] = round(o[0] + float(xs[z]) * S, 2), round(o[1] + float(ys[z]) * S, 2)
     for _ in range(16):
-        allg = [(g, j) for g in groups for j in range(len(groups[g]))]; L2 = reach(E([b for g, j in allg for t in groups[g][j] for b in body(t)])); cnt = np.bincount(L2[M].ravel()); cnt[0] = 0; now = L2 == cnt.argmax(); lost = M & (L2 > 0) & ~now; Lb, nb = nd.label(lost); ar = np.bincount(Lb.ravel()) * S * S; bad = [z for z in range(1, nb + 1) if ar[z] > .25]
+        allg = [(g, j) for g in groups for j in range(len(groups[g]))]; L2 = reach(E([b for g, j in allg for t in groups[g][j] for b in body(t)])); cnt = np.bincount(L2[M].ravel()); cnt[0] = 0; now = L2 == cnt.argmax(); lost = M & (L2 > 0) & ~now; Lb, nb = nd.label(lost); ar = np.bincount(Lb.ravel()) * S * S; bad = [z for z in range(1, nb + 1) if ar[z] > .25 and not drawn[Lb == z].all()]
         def roomy(r): # enough floor around the label to stand and turn, as much as the bare room allows
             p = px(r[2], r[3]); w = (slice(max(0, p[1] - 26), p[1] + 27), slice(max(0, p[0] - 26), p[0] + 27)); a0 = M[w].sum() * S * S; return a0 < .15 or now[w].sum() * S * S >= min(1.7, .62 * a0)
-        labels = [i for i, r in enumerate(f["rooms"]) if not roomy(r)]
+        labels = [i for i, r in enumerate(f["rooms"]) if not roomy(r) and not drawn[px(r[2], r[3])[1], px(r[2], r[3])[0]]]
         if not bad and not labels: break
         zone = cv2.dilate(np.isin(Lb, bad).astype(np.uint8), np.ones((37, 37), np.uint8)).astype(bool) & cv2.dilate(now.astype(np.uint8), np.ones((37, 37), np.uint8)).astype(bool)
         for i in labels: p = px(f["rooms"][i][2], f["rooms"][i][3]); zone[max(0, p[1] - 24):p[1] + 25, max(0, p[0] - 24):p[0] + 25] = True
-        for g in list(groups):
+        for g in [g for g in groups if g > -100000]:
             hit = [j for j, T in enumerate(groups[g]) if any((E([b]) & zone).any() for t in T for b in body(t))] if any(zone[max(0, px(t[1], t[2])[1] - 50):px(t[1], t[2])[1] + 50, max(0, px(t[1], t[2])[0] - 50):px(t[1], t[2])[0] + 50].any() for T in groups[g] for t in T) else []
             if hit: cut += 1; groups[g].pop(hit[-1])
     for g in groups:

@@ -61,6 +61,29 @@ for k, b in F.items():
             a = np.array(p[:2]) - q; f = a @ t; s = abs(a[0] * t[1] - a[1] * t[0]); return -1 < f < 9 and s < e[2] / 2 + m
         for key, m in (("bench", 1.0), ("bikes", .8), ("cars", 1.6), ("lamps", .4)): drop(key, lambda p: inz(p, m), "in front of a door")
         drop("trees", lambda p: inz(p, .7), "in front of a door")
+# Himalaya's lecture hall names are printed outside the rooms: give each name to its room's own "Classroom" label
+from scipy.optimize import linear_sum_assignment
+for f in F["himalaya"]["floors"]:
+    L = [q for q in f["rooms"] if q[0].startswith("Lecture Hall LH")]; C = [q for q in f["rooms"] if q[0] == "Classroom"]
+    if not L or not C: continue
+    for i, j in zip(*linear_sum_assignment([[np.hypot(a[2] - c[2], a[3] - c[3]) for c in C] for a in L])): L[i][2:4] = C[j][2:4]; C[j][0] = None; n["lecture hall labels moved into the room"] += 1
+    f["rooms"] = [q for q in f["rooms"] if q[0]]
+# Vindhya's porches are paved from the steps to the road, as on the plans, with no kerb across them
+from shapely.geometry import LineString, Polygon
+from shapely.ops import unary_union
+road = unary_union([Polygon(p[0], p[1:]).buffer(0) for k in ("asphalt", "concrete") for p in w["surf"][k]]); x = w["xf"]["vindhya"]; o, r, d = np.array(x["o"]), np.array(x["r"]), np.array(x["d"])
+for e in F["vindhya"]["entry"]:
+    P = lambda u, v: tuple(o + r * u + d * v); hw = max(e[2] / 2 + .4, 2.3) + .15; far = next((t / 10 for t in range(5, 100) if road.contains(LineString([P(e[0] - .5, e[1] + e[5] * t / 10), P(e[0] + .5, e[1] + e[5] * t / 10)]))), None)
+    if not far or far > 9: print("no road in front of", e[:2], far); continue
+    box = Polygon([P(e[0] + a * hw, e[1] + e[5] * b) for a, b in ((-1, -.1), (1, -.1), (1, far + .25), (-1, far + .25))]); new = box.difference(road).difference(unary_union([Polygon(p[0], p[1:]).buffer(0) for p in w["surf"]["paver"]]))
+    for g in getattr(new, "geoms", [new]):
+        if g.area > .3: w["surf"]["paver"].append([[[round(a, 2), round(b, 2)] for a, b in ring.coords[:-1]] for ring in [g.exterior, *g.interiors]]); n["porch paving"] += 1
+    K = []
+    for L in w["kerb"]:
+        c = LineString(L).difference(box.buffer(.12)); K += [[[round(a, 2), round(b, 2)] for a, b in s.coords] for s in getattr(c, "geoms", [c]) if s.length > .4] if LineString(L).intersects(box.buffer(.12)) else [L]
+    w["kerb"] = K
+wall_ = unary_union([Polygon([tuple(o + r * u + d * v) for u, v in q[0]], [[tuple(o + r * u + d * v) for u, v in h] for h in q[1:]]) for q in F["vindhya"]["floors"][0]["shape"]]).buffer(.8); from shapely.geometry import Point
+x0, y0, x1, y1 = wall_.bounds; drop("trees", lambda p: x0 < p[0] < x1 and y0 < p[1] < y1 and wall_.contains(Point(p[:2])), "against a wall")
 import open_rooms; open_rooms.run(F)   # doorways for rooms the plans leave sealed
 json.dump(w, open(f"{D}/world.json", "w"), separators=(",", ":")); json.dump(F, open(f"{D}/floors.json", "w"), separators=(",", ":"))
 json.dump(F, open(f"{D}/../../tools/cache/floors_tidy.json", "w"), separators=(",", ":"))   # next: build_hostel.py and furnish.py

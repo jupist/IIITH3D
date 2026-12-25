@@ -4,10 +4,11 @@ from shapely.geometry import Polygon, MultiPolygon, Point, box, LineString
 from shapely.ops import unary_union
 from shapely import make_valid
 HERE=os.path.dirname(os.path.abspath(__file__)); D101=os.environ.get("D101",os.path.join(HERE,"..","..","D101"))
+sys.path.insert(0,HERE); import vindhya_plan as VP
 P={"nilgiri":dict(pages=[0,1,2],H=3.6,base=.45),"vindhya":dict(pages=[1,2,3],H=3.6,base=.45),"himalaya":dict(pages=[1,2,3,4,5,6],H=4.0,base=.6)}
 # ground-floor entrances: u, v, width, outward direction (du,dv)
 ENTRY={"nilgiri":[(-1.8,22.2,3.0,0,1),(-39.5,.6,2.6,-1,0),(39.9,.2,2.4,1,0)],
- "vindhya":[(-1.4,41.3,5,0,1),(-56.2,37.4,2.6,0,1),(58,37,2.8,0,1),(-57.0,-35.4,2.6,0,-1),(1.2,-38.2,2.4,0,-1),(58.0,-33,2.4,0,-1)],
+ "vindhya":VP.ENTRY,
  "himalaya":[(-111.65,27.9,3.7,0,1),(-123.5,4.6,3,0,1),(-153.4,7.3,2.6,0,1),(-73.2, .3, 1.8, 0, -1),(-37,4.6,2.6,0,1),(-21,20.6,2.8,0,1),(-64.3,4.4,2.6,0,1)]}
 # porch slabs the drawing merged into the rooms (cut) and landings lost to a courtyard (fill)
 CUT={"nilgiri":[(-3.6,22.1,0,27),(39.95,-1.3,42,1.9)],"vindhya":[(-58,37.4,-54.4,41.5),(56.2,37,59.8,41.6),(-57.2,-39.6,-52.4,-37.9),(-.4,-41,3,-38.2),(56.3,-43,60.6,-37.6)],"himalaya":[(-121,27.9,-109.15,32)]}
@@ -37,7 +38,19 @@ def nice(n):
     if OKW.search(n): return n
     return "Faculty cabin" if PERSON.search(n) else n
 res={}
+def traced():      # Vindhya: walls, doors, stairs and rooms from the hand tracing; seats, tables and shelves as found on the drawings
+    A=VP.shell(); core=A.buffer(-.3,join_style=2); inside=A.buffer(-.36,join_style=2); fl=[]
+    for i,pg in enumerate(P["vindhya"]["pages"]):
+        f=json.load(open(os.path.join(HERE,"cache",f"floor_vindhya_{pg}.json"))); W,doors,rooms,up,cols=VP.parse(i); sets,shelf,full=VP.seats(i); W=W.intersection(core); st=up+(fl[i-1]["up"] if i else [])
+        def well(q): m=(q[0]+q[2])/2; return box(m-q[6]/2,q[1],m+q[6]/2,q[3]-1.35 if q[5]<0 else q[3])
+        W=W.difference(unary_union([box(*q[:4]).difference(well(q)) if len(q)>6 else box(*q[:4]) for q in st])) if st else W
+        floor=A.difference(unary_union([box(*q[:4]) for q in fl[i-1]["up"]])) if i else A; near=unary_union([W.buffer(.1),*[box(*q[:4]).buffer(.2) for q in st]]); ok=lambda q: inside.contains(Point(q[0],q[1])) and not near.contains(Point(q[0],q[1]))
+        fl.append(dict(page=pg,slab=out(floor,3,.01),shape=out(A,8,.01),walls=out(W,.01,.01),up=up,roof=out(A.buffer(-.35).buffer(.35),6,.05) if i==2 else [],doors=[d for d in doors if len(d)<6],rooms=rooms,chairs=[q for q in f["chairs"] if ok(q)],tables=[q for q in f["tables"] if ok(q)],cols=cols,shelves=shelf,fixed=sets,full=full))
+        for n,_,u,v,_c in rooms: assert inside.contains(Point(u,v)) and not W.contains(Point(u,v)),(i,n,u,v)
+        print("vindhya",pg,"traced: area",round(A.area),"walls",len(fl[-1]["walls"]),"doors",len(doors),"rooms",len(rooms),"chairs",len(fl[-1]["chairs"]),"of",len(f["chairs"]),"tables",len(fl[-1]["tables"]),"up",len(up))
+    return fl
 for b,c in P.items():
+    if b=="vindhya": res[b]=dict(H=c["H"],base=c["base"],entry=[[u,v,w,0,du,dv] for u,v,w,du,dv in ENTRY[b]],floors=traced()); continue
     F=[]; S=[]
     for pg in c["pages"]:
         f=json.load(open(os.path.join(HERE,"cache",f"floor_{b}_{pg}.json"))); sl=unary_union([P_(s) for s in f["slab"]]).buffer(0)

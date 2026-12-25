@@ -46,7 +46,8 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Part | Based on |
 |---|---|
 | Positions of buildings, roads and courts | OpenStreetMap |
-| Interiors of Himalaya, Vindhya, Nilgiri | CAD floor plans: walls, doors, stairs, columns, room names, and the tables and chairs they draw. The remaining furniture (desks, cupboards, toilets, pantries, racks, sofas) is chosen from each room's label and is not a record of what is really there |
+| Vindhya's interior | Traced by hand from the floor plans, block by block, on all three floors: walls, doors, stairs, lifts, room names, and the seating of the larger classrooms, workspaces and the library. Furniture in the smaller rooms is chosen from the room's label |
+| Interiors of Himalaya and Nilgiri | Read automatically from the CAD floor plans, so some desk rows still stand as walls and some doors are extra or missing: walls, doors, stairs, columns, room names, and the tables and chairs they draw. The remaining furniture (desks, cupboards, toilets, pantries, racks, sofas) is chosen from each room's label and is not a record of what is really there |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
 | Black gate at Parijaat Nivas | On the lane beside Kadamba, just before it bends right; the gate's design is approximate |
@@ -58,7 +59,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Auditorium seating and stage, porch numbers | Partly assumed |
 | Terrain | Real relief from public elevation data (about 30 m detail, smoothed). Overall rises and road slopes are right, small steps and kerbs are not. The drop from the basketball court through the amphitheatre to Bakul Nivas (about 4 m) is laid out by hand from photos, satellite imagery, mapped steps and local knowledge; its exact height is an estimate |
 | Research Street lamps | Shape from a daytime photograph. Their glow after dark is a guess |
-| Doors into about 150 rooms | The plans show none, so one was cut through the thinnest wall |
+| Doors into about 80 rooms in Himalaya and Nilgiri | The plans show none, so one was cut through the thinnest wall |
 | Trees | Placed where the satellite image shows canopy, plus rows along the avenues. Individual positions and species are approximate |
 
 Basements are left out. Murals, posters and banners are original designs, not copies of the real ones. People named on the plans are left out: their rooms read "Faculty cabin" or "Staff cabin". Server, power, strong and security rooms carry generic labels.
@@ -68,6 +69,8 @@ Basements are left out. Murals, posters and banners are original designs, not co
 | Path | Purpose |
 |---|---|
 | `tools/build_floors.py`, `tools/export_floors.py` | turn floor plans into `public/data/floors.json` |
+| `tools/vindhya_plan.py` | Vindhya's hand-traced plan; `tools/compare_plan.py` draws any floor beside its drawing |
+| `tools/floors_data.sh` | runs every step from the extracted floors to `public/data` |
 | `tools/build_world.py` | turns map data into `world.json` and `ground.webp` |
 | `tools/build_terrain.py` | turns elevation data into `terrain.bin` |
 | `tools/tidy_world.py`, `tools/open_rooms.py` | last data step: clear blocked paths and doors, open sealed rooms, generic labels |

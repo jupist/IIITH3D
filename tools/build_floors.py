@@ -13,7 +13,7 @@ B={
  "nilgiri": dict(pdf="Nilgiri_Bhavan.pdf", H=3.6, crop={0:(60,60,1135,740),1:(60,45,1150,735),2:(80,50,1135,715)},
      courts=[], full=True, lcourt=[(-32.7,-10.3,-21.8,11.4),(-7,-10.3,6.2,11.4),(15,-10.3,32.6,11.4)],
      lback=[(-32.8,-6.8,-31,-3.2),(-32.8,4,-31,7.8),(31.2,-6.8,32.7,-3.2),(31.2,4,32.7,7.8),(14.9,-10.4,22.2,-7),(14.9,7.8,22.2,11.5)]),
- "vindhya": dict(pdf="Vindhya_bhavan.pdf", H=3.6, crop={1:(40,80,1130,680),2:(35,105,1135,650),3:(30,100,1125,650)},
+ "vindhya": dict(pdf="Vindhya_bhavan.pdf", v2=True, H=3.6, crop={1:(40,80,1130,680),2:(35,105,1135,650),3:(30,100,1125,650)},
      courts=[(27,12.7),(-26.7,12.6),(28,-16),(-28,-16)]),
  # keep / slab / court rects are pixels of the 1700px-wide debug image of page 1 (0.11765 m/px, origin -185.5,-25.2)
  "himalaya":dict(pdf="Himalaya_Building.pdf", H=4.2, crop={1:(15,240,1185,600),2:(20,200,1185,560),3:(20,200,1185,560),4:(20,200,1185,560),5:(20,200,1185,560),6:(20,200,1185,560)}, courts=[],
@@ -38,10 +38,25 @@ def load(bid,page):
     def loc(x,y): return ((bx+s1*(x-ax)-p["ap"][0])*p["s"], (by+s1*(y-ay)-p["ap"][1])*p["s"])
     return k,loc,p
 
-def main(bid,page):
-    cfg=B[bid]; k,loc,p=load(bid,page); cx0,cy0,cx1,cy1=cfg["crop"][page]
+def warp(bid,page):
+    """Upper sheets space the blocks differently from the ground floor (and the satellite image): move every block onto its ground-floor place."""
+    f=os.path.join(HERE,"cache","blocks.json"); D=json.load(open(f)).get(f"{bid}-{page}") if os.path.exists(f) else None
+    if not D: return lambda u,v:(u,v)
+    def g(u,v):
+        W=X=Y=0
+        for (u0,v0,u1,v1),(du,dv) in D:          # block box on this sheet, and its shift; full strength inside, blended between blocks
+            d=math.hypot(max(u0-u,0,u-u1),max(v0-v,0,v-v1)); 
+            if d<.01: return u+du,v+dv
+            w=1/d**3; W+=w; X+=w*du; Y+=w*dv
+        return u+X/W,v+Y/W
+    return g
+# "v2": loose pieces beside chairs are desks, not walls; glazed gaps are windows, gaps in the outer wall are windows unless an entrance is listed
+def main(bid,page,raw=False):
+    cfg=B[bid]; k,loc0,p=load(bid,page); cx0,cy0,cx1,cy1=cfg["crop"][page]; wf=(lambda u,v:(u,v)) if raw else warp(bid,page); loc=lambda x,y:wf(*loc0(x,y)); V2=bool(cfg.get("v2"))
     pg=pymupdf.open(os.path.join(D101,"Maps",cfg["pdf"]))[page]
-    U0,V0=loc(cx0,cy0); U1,V1=loc(cx1,cy1); W=int((U1-U0)/RES)+1; Hh=int((V1-V0)/RES)+1
+    U0,V0=loc0(cx0,cy0); U1,V1=loc0(cx1,cy1)
+    if V2: U0-=7; V0-=9; U1+=7; V1+=3
+    W=int((U1-U0)/RES)+1; Hh=int((V1-V0)/RES)+1
     px=lambda u,v:((u-U0)/RES,(v-V0)/RES)
     segs=[]; fsegs=[]; curves=[]
     for g in pg.get_drawings():
@@ -54,7 +69,7 @@ def main(bid,page):
             a=loc(a[0],a[1]); b=loc(b[0],b[1]); L=math.hypot(a[0]-b[0],a[1]-b[1])
             if L<.02: return
             if not skip and L>=.22: segs.append((*a,*b,L))
-            if furn or skip: fsegs.append((*a,*b,L))
+            if furn or skip or V2: fsegs.append((*a,*b,L))
         for i in g["items"]:
             if i[0]=="l": add((i[1].x,i[1].y),(i[2].x,i[2].y))
             elif i[0]=="re":
@@ -129,9 +144,23 @@ def main(bid,page):
     colm=seen
     K=lambda r:cv2.getStructuringElement(cv2.MORPH_RECT,(2*r+1,2*r+1))
     wall=cv2.morphologyEx(wall,cv2.MORPH_CLOSE,K(3)); 
+    if V2:   # loose pieces: near chairs or full of short strokes = furniture
+        fr2=RES; SG=np.zeros((Hh,W),np.uint8)
+        for f in fsegs:
+            if f[4]<.5: a=px(f[0],f[1]); b=px(f[2],f[3]); cv2.line(SG,(int(a[0]),int(a[1])),(int(b[0]),int(b[1])),1,1)
+        for P,_ in curves:
+            q=np.array(P); 
+            if np.ptp(q[:,0])<.6 and np.ptp(q[:,1])<.6: a=px(*P[0]); b=px(*P[3]); cv2.line(SG,(int(a[0]),int(a[1])),(int(b[0]),int(b[1])),1,1)
+        big=cv2.connectedComponentsWithStats(cv2.morphologyEx(wall,cv2.MORPH_CLOSE,K(5))); n,lab,st,_=big; loose=[]
+        for i in range(1,n):
+            x,y,w,h,A=st[i]; L=max(w,h)*RES
+            if L>7: continue
+            m=(lab[max(0,y-18):y+h+18,max(0,x-18):x+w+18]==i).astype(np.uint8); o=wall[max(0,y-18):y+h+18,max(0,x-18):x+w+18]; ring=(cv2.dilate(m,K(16))>0)&(m==0)&(o==0); d=float(SG[max(0,y-18):y+h+18,max(0,x-18):x+w+18][ring].mean()) if ring.any() else 0
+            t=A*RES*RES/max(L,.1); loose.append((i,L,t,d))
+            if d>.045 or (L<1.2 and d>.03): wall[(lab==i)]=0
     n,lab,st,_=cv2.connectedComponentsWithStats(wall)
     for i in range(1,n):
-        if st[i,4]*RES*RES<.12 or max(st[i,2],st[i,3])*RES<.7: wall[lab==i]=0
+        if st[i,4]*RES*RES<(.05 if V2 else .12) or max(st[i,2],st[i,3])*RES<(.3 if V2 else .7): wall[lab==i]=0
     R2=lambda r:(max(0,int((r[0]-U0)/RES)),max(0,int((r[1]-V0)/RES)),int((r[2]-U0)/RES),int((r[3]-V0)/RES))
     if cfg.get("keep"):
         kp=np.zeros_like(wall)
@@ -154,7 +183,33 @@ def main(bid,page):
     for c in colm:
         a=px(c[0]-c[2]/2,c[1]-c[3]/2); b=px(c[0]+c[2]/2,c[1]+c[3]/2); cv2.rectangle(solid,tuple(map(int,a)),tuple(map(int,b)),255,-1)
     # --- doors: narrow gaps bridged by a directional closing
-    doors=[]
+    doors=[]; ENT=cfg.get("exits",{}).get(page,[])
+    if V2:
+        LN={"u":np.zeros((Hh,W),np.uint8),"v":np.zeros((Hh,W),np.uint8)}
+        for f in fsegs:
+            if f[4]<.4: continue
+            ax="u" if abs(f[3]-f[1])<.06*f[4] else "v" if abs(f[2]-f[0])<.06*f[4] else None
+            if ax: a=px(f[0],f[1]); b=px(f[2],f[3]); cv2.line(LN[ax],(int(a[0]),int(a[1])),(int(b[0]),int(b[1])),1,1)
+        def flood(sol,r):
+            bg=cv2.copyMakeBorder(sol,80,80,80,80,cv2.BORDER_CONSTANT,value=0); c=cv2.morphologyEx(bg,cv2.MORPH_CLOSE,K(int(r/RES))); m0=np.zeros((c.shape[0]+2,c.shape[1]+2),np.uint8); cv2.floodFill(c,m0,(0,0),128); return (c==128)[80:-80,80:-80]
+        def gaps(ax,mx):
+            kr=cv2.getStructuringElement(cv2.MORPH_RECT,(int(mx/RES)|1,1) if ax=="u" else (1,int(mx/RES)|1)); q=80; pad=cv2.copyMakeBorder(solid,q,q,q,q,cv2.BORDER_CONSTANT,value=0)
+            g=(cv2.morphologyEx(pad,cv2.MORPH_CLOSE,kr)[q:-q,q:-q]>0)&(solid==0); g=cv2.morphologyEx(g.astype(np.uint8),cv2.MORPH_OPEN,K(1)); n,lab,st,ce=cv2.connectedComponentsWithStats(g)
+            for i in range(1,n):
+                x,y,w,h,A=st[i]; al,ac=((w,h) if ax=="u" else (h,w)); al*=RES; ac*=RES
+                if al<=mx+.05 and .06<=ac<=.5 and A*RES*RES>.65*w*h*RES*RES: yield x,y,w,h,al,ac
+        wins=0
+        for rnd in (0,1):                       # glazed gaps first, then plain gaps in the outer wall
+            out_=flood(solid,2.4) if rnd else None
+            for ax in "uv":
+                for x,y,w,h,al,ac in list(gaps(ax,3.2)):
+                    if al<.35: continue
+                    e=3; b=LN[ax][max(0,y-(e if ax=="u" else 0)):y+h+(e if ax=="u" else 0),max(0,x-(e if ax=="v" else 0)):x+w+(e if ax=="v" else 0)]; cov=(b.mean(1) if ax=="u" else b.mean(0)); full=int((cov>.8).sum()); u,v=U0+(x+w/2)*RES,V0+(y+h/2)*RES
+                    if any(math.hypot(u-c[0],v-c[1])<1.6 for c in ENT): continue
+                    if rnd==0: ok=full>=2
+                    else: r=9; ok=bool(out_[max(0,y-r):y+h+r,max(0,x-r):x+w+r].any())
+                    if ok: solid[y:y+h,x:x+w]=255; wall[y:y+h,x:x+w]=255; wins+=1
+        print("windows closed",wins)
     for ax,kr in (("u",cv2.getStructuringElement(cv2.MORPH_RECT,(int(1.9/RES)|1,1))),("v",cv2.getStructuringElement(cv2.MORPH_RECT,(1,int(1.9/RES)|1)))):
         pad=cv2.copyMakeBorder(solid,50,50,50,50,cv2.BORDER_CONSTANT,value=0)
         gap=(cv2.morphologyEx(pad,cv2.MORPH_CLOSE,kr)[50:-50,50:-50]>0)&(solid==0)
@@ -262,6 +317,8 @@ def main(bid,page):
         i,j=int((y-V0)/RES)+80,int((x-U0)/RES)+80; return 0<=i<inside.shape[0] and 0<=j<inside.shape[1] and inside[i,j]>0
     chairs=[c for c in out if not ins(c[0],c[1]) and on(c[0],c[1])]; tables=[t for t in tables if not ins(t[0],t[1]) and on(t[0],t[1])]
     doors=[d for d in doors if not ins(d[0],d[1])]
+    cv2.imwrite(os.path.join(HERE,"cache",f"inside_{bid}_{page}{'_raw' if raw else ''}.png"),inside*255); json.dump([U0-80*RES,V0-80*RES],open(os.path.join(HERE,"cache",f"inside_{bid}_{page}{'_raw' if raw else ''}.json"),"w"))
+    if raw: return
     json.dump(dict(id=f"{bid}-{page}",walls=walls,slab=slab,doors=doors,stairs=STAIRS[bid],cols=colm,tables=tables,chairs=chairs,shelves=shelves,bbox=[U0,V0,U1,V1]),open(os.path.join(HERE,"cache",f"floor_{bid}_{page}.json"),"w"))
     im=np.full((Hh,W,3),255,np.uint8); im[inside[80:80+Hh,80:80+W]>0]=(225,240,250); im[solid>0]=(40,40,40)
     q=lambda u,v:tuple(int(c) for c in px(u,v))
@@ -277,4 +334,4 @@ def main(bid,page):
     for r in shelves: cv2.rectangle(im,q(r[0]-r[2]/2,r[1]-r[3]/2),q(r[0]+r[2]/2,r[1]+r[3]/2),(0,140,255),-1)
     sc=min(1,1700/W); cv2.imwrite(os.path.join(HERE,"cache",f"dbg_{bid}_{page}.png"),cv2.resize(im,None,fx=sc,fy=sc,interpolation=cv2.INTER_AREA))
     print(bid,page,"walls",len(walls),"pts",sum(len(r) for w in walls for r in w),"doors",len(doors),"stairs",len(stairs),"cols",len(colm),"tables",len(tables),"chairs",len(chairs),"slab",len(slab),"shelves",len(shelves))
-main(sys.argv[1],int(sys.argv[2]))
+if __name__ == "__main__": main(sys.argv[1],int(sys.argv[2]),len(sys.argv)>3)
