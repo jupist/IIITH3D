@@ -82,7 +82,8 @@ Basements are left out. Murals and posters are original designs, not copies of t
 | `tools/build_world.py` | turns map data into `world.json` and `ground.webp` |
 | `tools/build_terrain.py` | turns elevation data into `terrain.bin` |
 | `tools/tidy_world.py`, `tools/open_rooms.py` | last data step: clear blocked paths and doors, open sealed rooms, generic labels |
-| `src/west.js`, `tools/west.py` | the dining hall's entrance, painted walls, Vindhya canteen and the hostels' roof pavilions, with the paths and yard they stand on |
+| `src/west.js`, `tools/west.py` | the dining hall's entrance, painted walls and the hostels' roof pavilions, with the paths and yard they stand on |
+| `src/yards.js`, `tools/yards.py` | the canteen courts, open-air gym, Palash porch, activity hall and name boards, after campus tour videos |
 | `src/slope.js`, `src/bakul.json` | the amphitheatre, retaining walls and steps down to Bakul; the layout file is shared with `build_terrain.py` |
 | `src/terrain.js` | lifts the finished scene onto the terrain |
 | `src/bake.js`, `src/shadows.js` | merge fixed geometry into map tiles, cache sun shadows |
@@ -106,7 +107,7 @@ The files in `public/data` are ready to use. Rebuilding them needs source drawin
 2. `tools/build_hostel.py` gives Palash Nivas its doorways, stairs, windows and room furniture
 3. `tools/furnish.py` furnishes the other three buildings
 4. `tools/navjeevan.py` widens the ring path in the OBH circle and clears room for the banyan
-5. `tools/jagruti.py`, `tools/street.py` and `tools/west.py` lay out the ground there, `tools/door_rooms.py` works out which rooms each door joins
+5. `tools/jagruti.py`, `tools/street.py`, `tools/west.py` and `tools/yards.py` lay out the ground there, `tools/door_rooms.py` works out which rooms each door joins
 6. `tools/crowns.py` keeps tree crowns out of buildings and parked two-wheelers off paths
 
 ## Checks

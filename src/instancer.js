@@ -4,7 +4,7 @@ import { Geo, hex } from './geo.js';
 import { U } from './textures.js'; import { shapes } from './furniture.js';
 export class Instancer {
   constructor(mats) { this.mats = mats; this.lib = {}; const D = [.13, .13, .14], S = [.6, .62, .64];
-    let g = new Geo(); g.box('paint', 0, .43, .0, .46, .06, .45, 0, hex('#2c3a4a'), false); g.box('paint', 0, .55, .22, .44, .46, .045, 0, hex('#2c3a4a'), false); for (const x of [-.19, .19]) for (const z of [-.18, .2]) g.box('paint', x, 0, z, .03, .43, .03, 0, D); for (const x of [-.19, .19]) g.box('paint', x, .43, .22, .03, .2, .03, 0, D); this.lib.chair = this.one(g);
+    let g = new Geo(); g.box('paint', 0, .43, .0, .46, .06, .45, 0, hex('#26282c'), false); g.box('paint', 0, .55, .22, .44, .46, .045, 0, hex('#26282c'), false); for (const x of [-.19, .19]) for (const z of [-.18, .2]) g.box('paint', x, 0, z, .03, .43, .03, 0, D); for (const x of [-.19, .19]) g.box('paint', x, .43, .22, .03, .2, .03, 0, D); this.lib.chair = this.one(g);
     g = new Geo(); g.box('paint', 0, .12, -.02, .54, .33, .03, 0, D, false); g.box('paint', 0, 0, -.03, .2, .015, .16, 0, D); g.box('paint', 0, 0, -.045, .04, .16, .03, 0, D); g.box('paint', 0, 0, .3, .42, .018, .14, 0, [.2, .2, .21]); g.quad('paint', [-.25, .14, -.004], [.25, .14, -.004], [.25, .43, -.004], [-.25, .43, -.004], [.16, .3, .45]); this.lib.monitor = this.one(g);
     g = new Geo(); g.box('paint', 0, -.38, 0, .025, .38, .025, 0, S); g.cyl('paint', 0, -.5, 0, .1, .09, .13, 12, [.88, .87, .84]); for (let i = 0; i < 3; i++) { const a = i * 2.0944; g.box('paint', Math.cos(a) * .38, -.45, -Math.sin(a) * .38, .56, .012, .13, a, [.88, .87, .84], false); } this.lib.fan = this.one(g);
     const F = shapes(); for (const k in F) this.lib[k] = this.one(F[k]);

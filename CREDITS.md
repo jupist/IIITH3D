@@ -20,6 +20,8 @@ The interiors of Himalaya, Vindhya, Nilgiri and Palash Nivas come from the drawi
 
 ## Reference photographs
 
+Campus tour videos on YouTube were watched for layout, colours and furniture. No frame, sound or artwork from them is included: [complete campus tour](https://www.youtube.com/watch?v=yo0SP7MPAks), [mess and canteens](https://www.youtube.com/watch?v=T-_-pLRbKpQ), [Pentaprism 2020](https://www.youtube.com/watch?v=50QaGauEoHk), [aerial view](https://www.youtube.com/watch?v=USnGhh4Fe3A), [campus tour](https://www.youtube.com/watch?v=YQIYhvqQxMM), [campus with students, 2026](https://www.youtube.com/watch?v=jI10ra4rQ-g), [machine learning hub](https://www.youtube.com/watch?v=A8iVoCR8R_k).
+
 These 167 Wikimedia Commons photographs were looked at to get façades, colours and materials right. None of them is included here or used as a texture.
 
 | Photograph | Author | Licence |
