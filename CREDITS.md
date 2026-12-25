@@ -14,6 +14,8 @@ Ground heights come from the [Terrain Tiles](https://registry.opendata.aws/terra
 
 ## Floor plans
 
+The Kohli Research Block entrance was also checked by eye against the opening-day photographs in the [KCIS gallery](https://kcis.iiit.ac.in/gallery); nothing was copied from them.
+
 The interiors of Himalaya, Vindhya, Nilgiri and Palash Nivas come from the drawings in the neighbouring `D101` folder, which was only read.
 
 ## Reference photographs

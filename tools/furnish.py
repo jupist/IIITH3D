@@ -10,7 +10,7 @@ def kind(name, cat, area):
     n = name.lower()
     if cat == "lift" or cat == "atm": return cat
     if re.search(r"toilet|wash ?room|rest ?room", n): return "toilet"
-    if re.search(r"stair|corridor|lobby|passage|foyer|void|shaft|duct|stage|green room|ante|vacant|open to|terrace|balcony|court\b|courtyard|open space", n): return "none"
+    if re.search(r"stair|corridor|lobby|passage|foyer|void|shaft|duct|stage|green room|ante|vacant|open to|terrace|balcony|sit-out|court\b|courtyard|open space", n): return "none"
     if re.search(r"data cent|server|network|(?<!i-)hub", n): return "rack"
     if re.search(r"ahu|ups|electric|panel|power|ac room|dg |battery|lt room|control", n): return "power"
     if re.search(r"store|storage|janitor|record|xerox|godown|service room", n) or cat == "utility": return "store"

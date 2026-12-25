@@ -1,7 +1,7 @@
-// The two round staircases of Himalaya, measured from the floor drawings: the full spiral in the Bodh courtyard and the half circle in the Shodh one.
+// The two round staircases of Himalaya, measured from the floor drawings: the full spiral in the Bodh courtyard and the half circle in the Kohli one.
 // Angles are in the building's own plan frame: cos -> u, sin -> v.
 const WH = [.93, .93, .91], CO = [.8, .8, .78], ST = [.72, .75, .77], R = Math.PI / 180;
-export function roundStairs({ G, B, world }) {
+export function roundStairs({ G, B, world, extra }) {
   const L = (u, v, y) => { const p = B.L(u, v); return [p[0], y, -p[1]]; }, H = B.H, base = B.base;
   // quad facing roughly along n, whatever order the corners come in
   const q = (m, a, b, c, d, n, col = WH) => { const e = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], f = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], x = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; x[0] * n[0] + x[1] * n[1] + x[2] * n[2] >= 0 ? G.quad(m, a, b, c, d, col) : G.quad(m, d, c, b, a, col); };
@@ -22,8 +22,11 @@ export function roundStairs({ G, B, world }) {
       if (k % 8 === 0 || k % 8 === 5) q('plaster', at(c, a, r0 - .18, 0), at(c, a, r0, 0), at(c, a, r0, top), at(c, a, r0 - .18, top), k % 8 ? [at(c, b, r0, 0)[0] - at(c, a, r0, 0)[0], 0, at(c, b, r0, 0)[2] - at(c, a, r0, 0)[2]] : [at(c, a, r0, 0)[0] - at(c, b, r0, 0)[0], 0, at(c, a, r0, 0)[2] - at(c, b, r0, 0)[2]]); wall(at(c, a, r0, 0), at(c, b, r0, 0), 0, top);
       // ring roof, open in the middle
       const R0 = 1.7, R1 = 4.5; q('concrete', at(c, a, R0, top + .22), at(c, b, R0, top + .22), at(c, b, R1, top + .22), at(c, a, R1, top + .22), UP, CO); q('plaster', at(c, a, R0, top), at(c, b, R0, top), at(c, b, R1, top), at(c, a, R1, top), DN); q('plaster', at(c, a, R1, top - .12), at(c, b, R1, top - .12), at(c, b, R1, top + .3), at(c, a, R1, top + .3), o); q('plaster', at(c, a, R0, top), at(c, b, R0, top), at(c, b, R0, top + .3), at(c, a, R0, top + .3), neg(o)); } }
-  // ---- half circle, Shodh courtyard
-  { const c = [-123.1, 4.62]; for (let i = 0; i < 3; i++) flight(c, 2.75, 4.3, 0, Math.PI, base + i * H, 24, true); for (const a of [55, 90, 125]) { const p = at(c, a * R, 3.52, 0); G.cyl('plaster', p[0], 0, p[2], .16, .16, base + 2 * H + (a / 180) * H - .2, 14, WH); world.post(p[0], p[2], .2, 0, base + H * a / 180 - .3); } }
+  // ---- half circle, Kohli courtyard
+  { const c = [-123.2, 4.62], r0 = 2.77, r1 = 4.82, top = base + 3 * H; for (let i = 0; i < 3; i++) flight(c, r0, r1, 0, Math.PI, base + i * H, 24, true);
+    // two curved piers carry its inner edge, and four dark steel posts stand round the outside, with plants hanging from them
+    for (const [d0, d1] of [[46, 64], [116, 134]]) for (let k = 0; k < 4; k++) { const a = (d0 + (d1 - d0) * k / 4) * R, b = (d0 + (d1 - d0) * (k + 1) / 4) * R, o = out(c, (a + b) / 2), i0 = r0 - .3, i1 = r0 - .04; q('plaster', at(c, a, i1, 0), at(c, b, i1, 0), at(c, b, i1, top), at(c, a, i1, top), o); q('plaster', at(c, a, i0, 0), at(c, b, i0, 0), at(c, b, i0, top), at(c, a, i0, top), neg(o)); for (const [e, f, s] of [[a, b, -1], [b, a, 1]]) if (s < 0 ? !k : k === 3) { const m = at(c, e, i0, 0), g = at(c, f, i0, 0); q('plaster', m, at(c, e, i1, 0), at(c, e, i1, top), at(c, e, i0, top), [m[0] - g[0], 0, m[2] - g[2]]); } wall(at(c, a, i1, 0), at(c, b, i1, 0), 0, top); wall(at(c, a, i0, 0), at(c, b, i0, 0), 0, top); }
+    for (const a of [32, 64, 116, 148]) { const p = at(c, a * R, r1 + .14, 0); G.cyl('metal', p[0], base, p[2], .06, .06, top + 1.1 - base, 10, [.2, .22, .25]); world.post(p[0], p[2], .1, base, top); for (let l = 0; l < 3; l++) { const h = base + 2.7 + l * H, s = at(c, a * R, r1 + .42, h); G.beam('metal', [p[0], h + .2, p[2]], [s[0], h + .2, s[2]], .03, [.2, .22, .25]); G.cyl('plaster', s[0], h - .12, s[2], .1, .15, .22, 10, [.9, .9, .88]); extra?.plants.push([s[0], h + .06, s[2], .5]); } } }
 }
-// doorways the staircases need in the corridor railings: [u, v, width, floor, du, dv, no steps outside]
-export const ROUND_GAPS = [...[0, 1, 2].map(l => [-67.4, .5, 3.3, l, 0, -1, 1]), ...[0, 1, 2].map(l => [-119.58, 4.6, 1.5, l, 0, 1, 1]), ...[1, 2, 3].map(l => [-126.62, 4.6, 1.5, l, 0, 1, 1])];
+// doorways the staircases (and the curved balcony over the Kohli entrance) need in the railings: [u, v, width, floor, du, dv, no steps outside]
+export const ROUND_GAPS = [...[0, 1, 2].map(l => [-67.4, .5, 3.3, l, 0, -1, 1]), ...[0, 1, 2].map(l => [-119.43, 4.6, 1.9, l, 0, 1, 1]), ...[1, 2, 3].map(l => [-126.97, 4.6, 1.9, l, 0, 1, 1]), [-123.3, 27.75, 7.8, 1, 0, 1, 1]];

@@ -48,6 +48,7 @@ On a phone, the left thumb walks and the view turns with it; drag on the right t
 | Positions of buildings, roads and courts | OpenStreetMap |
 | Interiors of Himalaya, Vindhya and Nilgiri | Traced by hand from the floor plans, every block on every floor (six in Himalaya, three each in the others): walls, doors, stairs, lifts, floor openings, railings, room names, and the seating of the larger classrooms, labs, workspaces and the library. Furniture in the smaller rooms is chosen from the room's label |
 | Himalaya's upper auditorium (205) | Rows, aisles and doors follow the plan; the height of each step and the stage end are estimates. The D block's fourth-floor mezzanine and the slide beside its atrium stairs are left out |
+| Kohli Research Block entrance (steps, ramp, court, round staircase, curved balcony, front) | Positions from the ground and first-floor drawings, looks from photographs of the front and of the block's opening day. Planting, paving pattern, the openings from the court to the corridor and the hanging pots are approximate |
 | Himalaya's spiral and half-circle staircases, footbridge position | Floor drawings, checked against the satellite image. Railings and the spiral's roof are approximate |
 | Palash Nivas | Room outlines, numbers, stairs and porches from OpenStreetMap's indoor map. Doorway positions and furniture are assumed |
 | Black gate at Parijaat Nivas | On the lane beside Kadamba, just before it bends right; the gate's design is approximate |

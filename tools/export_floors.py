@@ -35,5 +35,5 @@ def traced(b):      # walls, doors, stairs and rooms from the hand tracing; seat
         for m,_,u,v,_c in rooms: assert inside.contains(Point(u,v)) and not W.contains(Point(u,v)) and (_c=="lift" or not any(box(*q[:4]).contains(Point(u,v)) for q in st)),(b,i,m,u,v)
         print(b,pg,"traced: area",round(A.area),"walls",len(fl[-1]["walls"]),"doors",len(doors),"rooms",len(rooms),"chairs",len(fl[-1]["chairs"]),"of",len(f["chairs"]),"tables",len(fl[-1]["tables"]),"up",len(up),"roof",round(sum(P_(r).area for r in fl[-1]["roof"])))
     return fl
-for b,c in P.items(): res[b]=dict(H=c["H"],base=c["base"],entry=[[u,v,w,0,du,dv] for u,v,w,du,dv in ENTRY[b]],floors=traced(b))
+for b,c in P.items(): res[b]=dict(H=c["H"],base=c["base"],entry=[[u,v,w,0,du,dv,*lvl] for u,v,w,du,dv,*lvl in ENTRY[b]],floors=traced(b))
 json.dump(res,open(os.path.join(HERE,"..","public","data","floors.json"),"w"),separators=(",",":")); print(os.path.getsize(os.path.join(HERE,"..","public","data","floors.json"))//1024,"KB")

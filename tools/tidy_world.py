@@ -77,6 +77,12 @@ for bid, e in [(b, e) for b in ("nilgiri", "vindhya") for e in F[b]["entry"]]:
         c = LineString(L).difference(box.buffer(.12)); K += [[[round(a, 2), round(b, 2)] for a, b in s.coords] for s in getattr(c, "geoms", [c]) if s.length > .4] if LineString(L).intersects(box.buffer(.12)) else [L]
     w["kerb"] = K
     if bid == "nilgiri": porch = Polygon([P(a, b) for a, b in ((-5, 0), (5, 0), (5, 7.5), (-5, 7.5))]).union(box.buffer(.6)); drop("trees", lambda p: porch.contains(Point(p[:2])), "in a porch")
+# the Kohli Research Block: a paved forecourt from its steps to the road, clear of trees and hedge
+x = w["xf"]["himalaya"]; o, r, d = np.array(x["o"]), np.array(x["r"]), np.array(x["d"]); fore = Polygon([tuple(o + r * u + d * v) for u, v in ((-129.6, 28), (-109.2, 28), (-109.2, 37.7), (-129.6, 37.7))])
+for g in (lambda q: getattr(q, "geoms", [q]))(fore.difference(road).difference(pave())):
+    if g.area > .3: w["surf"]["concrete"].append([[[round(a, 2), round(b, 2)] for a, b in ring.coords[:-1]] for ring in [g.exterior, *g.interiors]]); n["Kohli forecourt"] += 1
+w["kerb"] = [[[round(a, 2), round(b, 2)] for a, b in s.coords] for L in w["kerb"] for c in [LineString(L).difference(fore.buffer(.1))] for s in getattr(c, "geoms", [c]) if s.length > .4]
+clear = fore.buffer(1); [drop(k, lambda p: clear.contains(Point(p[:2])), "in front of the Kohli block") for k in ("trees", "lamps", "bench", "bikes", "cars")]
 wall_ = unary_union([Polygon([tuple(o + r * u + d * v) for u, v in q[0]], [[tuple(o + r * u + d * v) for u, v in h] for h in q[1:]]) for q in F["vindhya"]["floors"][0]["shape"]]).buffer(.8); from shapely.geometry import Point
 x0, y0, x1, y1 = wall_.bounds; drop("trees", lambda p: x0 < p[0] < x1 and y0 < p[1] < y1 and wall_.contains(Point(p[:2])), "against a wall")
 import open_rooms; open_rooms.run(F)   # doorways for rooms the plans leave sealed
