@@ -84,7 +84,7 @@ Basements are left out. Murals and posters are original designs, not copies of t
 | `tools/tidy_world.py`, `tools/open_rooms.py` | last data step: clear blocked paths and doors, open sealed rooms, generic labels |
 | `src/west.js`, `tools/west.py` | the dining hall's entrance, painted walls and the hostels' roof pavilions, with the paths and yard they stand on |
 | `src/yards.js`, `tools/yards.py` | the canteen courts, open-air gym, Palash porch, Bakul Mess and name boards, after campus tour videos |
-| `src/games.js` | the table tennis and billiards room in Sahana Athidi Nivas |
+| `src/games.js` | the table tennis and billiards room joined to Sahana Athidi Nivas, beside David's; outline from the satellite image |
 | `src/slope.js`, `src/bakul.json` | the amphitheatre, retaining walls and steps down to Bakul; the layout file is shared with `build_terrain.py` |
 | `src/terrain.js` | lifts the finished scene onto the terrain |
 | `src/bake.js`, `src/shadows.js` | merge fixed geometry into map tiles, cache sun shadows |
